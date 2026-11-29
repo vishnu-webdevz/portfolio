@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /* Header backdrop. Light theme: a day sky with the sun, clouds and birds (the
    sun flares on click). Dark theme: deep space with the moon, planets,
@@ -55,6 +55,13 @@ export function SpaceBackdrop() {
   const [flare, setFlare] = useState(0);
   const [ufoGone, setUfoGone] = useState(false);
   const burstId = useRef(0);
+
+  // Stars popped in the 3D header count towards the same hint.
+  useEffect(() => {
+    const onPop = () => setCount((c) => c + 1);
+    window.addEventListener("sky:star-popped", onPop);
+    return () => window.removeEventListener("sky:star-popped", onPop);
+  }, []);
 
   function explode(star: Star) {
     if (popped.has(star.id)) return;
@@ -119,6 +126,9 @@ export function SpaceBackdrop() {
         <rect width="1440" height="260" fill="url(#space)" />
         <ellipse cx="620" cy="120" rx="360" ry="110" fill="url(#haze)" />
         <ellipse cx="1180" cy="60" rx="240" ry="80" fill="url(#haze)" />
+        </g>
+        {/* objects below are the flat fallback; hidden once the 3D header is on screen */}
+        <g className="sky-night sky-object">
 
         {/* ---------- stars (click to explode) ---------- */}
         {STARS.map((s) => {
@@ -152,7 +162,7 @@ export function SpaceBackdrop() {
         </g>
 
         {/* ---------- day: sun (click to flare), clouds and birds ---------- */}
-        <g className="sky-day">
+        <g className="sky-day sky-object">
         {CLOUDS.map((c, i) => (
           <g key={i} transform={`translate(${c.x} ${c.y}) scale(${c.s})`}>
             <g className="cloud" style={{ animationDelay: `${-i * 4}s` }}>
@@ -198,7 +208,7 @@ export function SpaceBackdrop() {
         </g>
 
         {/* ---------- night: moon, planets, asteroids, UFO ---------- */}
-        <g className="sky-night">
+        <g className="sky-night sky-object">
         {/* ---------- moon ---------- */}
         <g className="float-slow" style={{ transformOrigin: "470px 60px" }}>
           <g className="planet-hover moon-hover">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/content";
 import { SpaceBackdrop } from "@/components/space";
 import { LedgeProps } from "@/components/scene";
+import { Header3D } from "@/components/header-3d";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 
 /* Header and footer for inner pages (the blog). Same look as the home page
@@ -31,15 +32,16 @@ export function Logo() {
 export function SiteHeader({ active }: { active?: string }) {
   return (
     <header id="top" className="relative bg-bg">
-      <div className="relative h-[84px] overflow-hidden sm:h-[110px]">
+      <div data-sky-band className="relative h-[84px] overflow-hidden sm:h-[110px]">
         <SpaceBackdrop />
-        <div className="absolute inset-x-0 bottom-0 h-[22px] bg-[var(--ledge)] sm:h-[26px]">
+        <div data-ledge className="scene-fallback absolute inset-x-0 bottom-0 h-[22px] bg-[var(--ledge)] sm:h-[26px]">
           <div className="absolute inset-x-0 top-0 h-[3px] bg-[var(--ledge-top)]" />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-[22px] mx-auto h-16 max-w-6xl sm:bottom-[26px]">
+        <div className="scene-fallback pointer-events-none absolute inset-x-0 bottom-[22px] mx-auto h-16 max-w-6xl sm:bottom-[26px]">
           <LedgeProps />
         </div>
       </div>
+      <Header3D variant="compact" />
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col gap-4 border-b border-line py-5 lg:flex-row lg:items-center lg:justify-between">
           <Logo />

@@ -1,3 +1,5 @@
+import { PageSky3D, type SkyLayout } from "./page-sky-3d";
+
 /* Twinkling stars and a slow meteoroid that live inside one section and scroll
    with it. Place as the first child of a `relative overflow-hidden` section;
    content after it paints on top. Pure CSS animation; never captures clicks.
@@ -62,8 +64,15 @@ export function PageSky({ seed }: { seed: number }) {
     scale: +(0.65 + rand() * 0.35).toFixed(2),
   };
 
+  // Same layout in numbers, for the 3D version.
+  const layout3d: SkyLayout = {
+    stars: stars.map((s) => ({ top: parseFloat(s.top), left: parseFloat(s.left), size: s.size, delay: s.delay })),
+    meteor: { y: parseFloat(meteor.y), duration: meteor.duration, delay: meteor.delay, scale: meteor.scale },
+  };
+
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden [container-type:size]">
+    <div aria-hidden="true" className="page-sky pointer-events-none absolute inset-0 overflow-hidden [container-type:size]">
+      <PageSky3D layout={layout3d} />
       {stars.map((s, i) => (
         <span
           key={i}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { PlanetBlast3D } from "./planet-blast-3d";
 
 /* Hero visual: a meteoroid hits a big planet, the planet cracks open, and
    what I bring to a team bursts out of its glowing core. Plays once when it
@@ -42,6 +43,8 @@ function PlanetFace() {
 
 export function PlanetBlast({ items }: { items: string[] }) {
   const [phase, setPhase] = useState<Phase>("idle");
+  const [is3D, setIs3D] = useState(false);
+  const on3DReady = useCallback(() => setIs3D(true), []);
   const rootRef = useRef<HTMLDivElement>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
@@ -81,13 +84,22 @@ export function PlanetBlast({ items }: { items: string[] }) {
 
   return (
     <div ref={rootRef} className="relative size-[300px] sm:size-[380px]">
-      <div data-phase={phase} className="blast absolute left-0 top-0 size-[380px] origin-top-left scale-[0.789] sm:scale-100">
+      <div data-phase={phase} data-blast3d={is3D ? "1" : undefined} className="blast absolute left-0 top-0 size-[380px] origin-top-left scale-[0.789] sm:scale-100">
         {/* the space window */}
         <div className="orbit-window absolute inset-0 rounded-full ring-1 ring-line-strong shadow-[0_30px_60px_-30px_rgba(6,10,28,0.65)]">
           <div className="absolute inset-[10px] rounded-full border border-white/10" />
           <div className="absolute inset-[38px] rounded-full border border-dashed border-white/10" />
         </div>
 
+        {/* 3D planet, meteoroid and explosion (the 2D pieces below are the fallback) */}
+        <PlanetBlast3D phase={phase} onReady={on3DReady} />
+        {is3D && (
+          <span className="blast-core-text pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-2xl font-semibold text-[#111113]">
+            &lt;/&gt;
+          </span>
+        )}
+
+        <div className="blast-2d">
         {/* shockwave */}
         <span className="blast-shock absolute left-1/2 top-1/2 size-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#f5b800]" />
 
@@ -124,6 +136,8 @@ export function PlanetBlast({ items }: { items: string[] }) {
               style={{ "--a": `${p.a}deg`, "--d": `${p.d}px`, background: i % 3 ? "#ffc20e" : "#3b3530" } as React.CSSProperties}
             />
           ))}
+        </div>
+
         </div>
 
         {/* what bursts out */}

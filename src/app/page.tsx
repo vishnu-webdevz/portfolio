@@ -2,6 +2,7 @@ import { about, aiWorkflow, experience, site, skills } from "@/content";
 import { LedgeProps } from "@/components/scene";
 import { SpaceBackdrop } from "@/components/space";
 import { Developer } from "@/components/developer";
+import { Header3D } from "@/components/header-3d";
 import { PageSky } from "@/components/page-sky";
 import { PlanetBlast } from "@/components/planet-blast";
 import { Journey } from "@/components/journey";
@@ -126,21 +127,23 @@ export default function Home() {
 
       {/* ---------- Illustrated header ---------- */}
       <header id="top" className="relative bg-bg">
-        <div className="relative h-[170px] overflow-hidden sm:h-[260px]">
+        <div data-sky-band className="relative h-[170px] overflow-hidden sm:h-[260px]">
           <SpaceBackdrop />
           {/* desk ledge the developer sits on */}
-          <div className="absolute inset-x-0 bottom-0 h-[30px] bg-[var(--ledge)] sm:h-[38px]">
+          <div data-ledge className="scene-fallback absolute inset-x-0 bottom-0 h-[30px] bg-[var(--ledge)] sm:h-[38px]">
             <div className="absolute inset-x-0 top-0 h-[3px] bg-[var(--ledge-top)]" />
             <div className="absolute inset-x-0 top-[3px] h-px bg-white/10" />
           </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-[30px] mx-auto h-16 max-w-6xl sm:bottom-[38px]">
+          <div className="scene-fallback pointer-events-none absolute inset-x-0 bottom-[30px] mx-auto h-16 max-w-6xl sm:bottom-[38px]">
             <LedgeProps />
           </div>
         </div>
+        {/* the whole header scene in 3D (the flat version above is the fallback) */}
+        <Header3D variant="full" />
 
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
           {/* The developer sits on the ledge; legs hang over the page. */}
-          <Developer className="pointer-events-none absolute -top-[140px] right-0 w-[286px] sm:-top-[218px] sm:left-1/2 sm:right-auto sm:w-[468px] sm:-translate-x-1/2" />
+          <Developer className="scene-fallback pointer-events-none absolute -top-[140px] right-0 w-[286px] sm:-top-[218px] sm:left-1/2 sm:right-auto sm:w-[468px] sm:-translate-x-1/2" />
 
           <div className="flex flex-col gap-5 border-b border-line pb-5 pt-6 sm:pt-[108px] xl:flex-row xl:items-end xl:justify-between xl:pt-[92px]">
             <a href="#top" className="group block max-w-full pr-[150px] sm:w-fit sm:pr-0">
