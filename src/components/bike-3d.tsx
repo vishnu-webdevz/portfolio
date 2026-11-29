@@ -119,9 +119,9 @@ export function Bike3D({ motion, onReady }: Props) {
         engine: 0x3a3f4a,
         gold: 0xf5b800,
         cream: 0xf4f1ea,
-        sleeve: 0xe0d6c2,
+        sleeve: 0xeeeeee,
         jeans: 0x25324a,
-        skin: 0xf2c9a5,
+        skin: 0xffdcc4,
         pack: 0xc4532d,
       };
 
@@ -161,7 +161,7 @@ export function Bike3D({ motion, onReady }: Props) {
       // ---------- the rider ----------
       const rider = new THREE.Group();
       bike.add(rider);
-      capsuleBetween(rider, [-0.32, 0.92, 0], [-0.02, 1.48, 0], 0.2, toon(C.cream)); // torso, leaning forward
+      capsuleBetween(rider, [-0.32, 0.92, 0], [-0.02, 1.48, 0], 0.2, toon(0xfdfdfd)); // white hoodie, leaning forward
       part(rider, new THREE.BoxGeometry(0.22, 0.4, 0.34), toon(C.pack), [-0.46, 1.25, 0], [0, 0, 0.35]); // backpack
       part(rider, new THREE.SphereGeometry(0.19, 18, 14), toon(C.skin), [0.08, 1.78, 0]); // head
       part(

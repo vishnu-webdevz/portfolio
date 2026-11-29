@@ -57,9 +57,11 @@ const STARS = (() => {
 
 const C = {
   cream: 0xf4f1ea,
-  shade: 0xe0d6c2,
-  skin: 0xf2c9a5,
-  skinDark: 0xd9a47f,
+  white: 0xffffff,
+  hoodie: 0xfdfdfd,
+  shade: 0xe4e6ea,
+  skin: 0xffdcc4,
+  skinDark: 0xf0bd9c,
   hair: 0x1a1410,
   jeans: 0x25324a,
   gold: 0xf5b800,
@@ -91,7 +93,7 @@ function buildDeveloper(THREE: Three, k: Kit) {
   }
 
   // torso (hoodie) + hood + drawstrings
-  const torso = part(upper, new THREE.CapsuleGeometry(40, 12, 6, 16), toon(C.cream), [0, 38, 0]);
+  const torso = part(upper, new THREE.CapsuleGeometry(40, 12, 6, 16), toon(C.hoodie), [0, 38, 0]);
   torso.scale.set(1.05, 1, 0.72);
   part(upper, new THREE.TorusGeometry(26, 8, 10, 24), toon(C.shade), [0, 70, -12], [Math.PI / 2, 0, 0]); // hood, behind the neck
   for (const x of [-8, 8]) {
@@ -110,9 +112,9 @@ function buildDeveloper(THREE: Three, k: Kit) {
   part(lid, new THREE.BoxGeometry(18, 10, 1), toon(C.cream), [28, -16, 2.6], [0, 0, -0.14], null);
 
   // arms: one rests on the laptop, the other waves
-  limb(upper, [36, 64, 0], [48, 32, 20], 9.5, toon(C.cream));
-  limb(upper, [48, 32, 20], [24, 16, 44], 8.5, toon(C.cream));
-  limb(upper, [-36, 64, 0], [-66, 82, 8], 9.5, toon(C.cream));
+  limb(upper, [36, 64, 0], [48, 32, 20], 9.5, toon(C.hoodie));
+  limb(upper, [48, 32, 20], [24, 16, 44], 8.5, toon(C.hoodie));
+  limb(upper, [-36, 64, 0], [-66, 82, 8], 9.5, toon(C.hoodie));
   const wave = new THREE.Group();
   wave.position.set(-66, 82, 8);
   limb(wave, [0, 0, 0], [-4, 38, 4], 8, toon(C.skin));
@@ -130,16 +132,21 @@ function buildDeveloper(THREE: Three, k: Kit) {
   const skull = part(head, new THREE.SphereGeometry(38, 28, 22), toon(C.skin), [0, 28, 4]);
   skull.scale.set(0.96, 1.06, 0.92);
   for (const x of [-36, 36]) part(head, new THREE.SphereGeometry(8, 12, 10), toon(C.skinDark), [x, 24, 0]);
-  const hair = part(
-    head,
-    new THREE.SphereGeometry(40, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.46),
-    toon(C.hair),
-    [0, 34, 1],
-    [-0.28, 0, 0],
-  );
-  hair.scale.set(1, 0.95, 0.96);
-  limb(head, [-20, 62, 22], [22, 66, 16], 12, toon(C.hair)); // swept quiff
-  for (const x of [-33, 33]) part(head, new THREE.BoxGeometry(5, 16, 8), toon(C.hair), [x, 28, 10], [0, 0, 0], null);
+  // a little hair under the cap (sides and back)
+  part(head, new THREE.TorusGeometry(36.5, 5, 8, 32), toon(C.hair), [0, 40, -1], [Math.PI / 2 + 0.12, 0, 0], null);
+  for (const x of [-34, 34]) part(head, new THREE.BoxGeometry(5, 14, 8), toon(C.hair), [x, 30, 8], [0, 0, 0], null);
+  // yellow baseball cap: crown, forward brim and a top button
+  const cap = new THREE.Group();
+  cap.position.set(0, 40, 2);
+  cap.rotation.x = -0.1;
+  head.add(cap);
+  const crown = part(cap, new THREE.SphereGeometry(41, 30, 16, 0, Math.PI * 2, 0, Math.PI / 2), toon(C.gold));
+  crown.scale.set(1, 0.82, 1);
+  part(cap, new THREE.CylinderGeometry(41.5, 41.5, 4, 32), toon(0xe0a500), [0, 1, 0], [0, 0, 0], null); // band
+  const brim = part(cap, new THREE.CylinderGeometry(30, 30, 3.2, 28, 1, false, -Math.PI / 2, Math.PI), toon(0xe0a500), [0, 0, 26], [0.12, 0, 0]);
+  brim.scale.set(1, 1, 1.15);
+  part(cap, new THREE.SphereGeometry(4, 10, 8), toon(0xe0a500), [0, 34, 0], [0, 0, 0], 1.15); // button
+
   // brows
   limb(head, [-22, 42, 32], [-6, 44, 34], 2.2, toon(C.hair), 1.2);
   limb(head, [6, 44, 34], [22, 42, 32], 2.2, toon(C.hair), 1.2);
@@ -658,9 +665,9 @@ export function Header3D({ variant = "full" }: { variant?: Variant }) {
         const nS = ease(1 - dayness);
         day.visible = dayness > 0.001;
         night.visible = dayness < 0.999;
-        hemi.intensity = 0.9 + 0.8 * dayness;
-        hemi.color.setHex(dayness > 0.5 ? 0xffffff : 0xb9c6ff);
-        sunLight.intensity = 1.1 + 1.1 * dayness;
+        hemi.intensity = 1.55 + 0.15 * dayness;
+        hemi.color.setHex(dayness > 0.5 ? 0xffffff : 0xeef1ff);
+        sunLight.intensity = 1.9 + 0.2 * dayness;
 
         // ---- day sky
         flare = Math.max(0, flare - dt * 1.6);

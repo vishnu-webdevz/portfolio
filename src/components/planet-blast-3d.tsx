@@ -12,7 +12,9 @@ import { isNight, loadThree, makeKit, makeRenderer, prefersReducedMotion } from 
 
 export type BlastPhase = "idle" | "incoming" | "impact" | "open";
 
-const SIZE = 380; // CSS px (the parent scales this down on small screens)
+const WINDOW = 380; // the space window, in CSS px (the parent scales it down on small screens)
+const SIZE = 620; // the canvas is larger than the window so flying pieces never get clipped
+const FOV = (2 * Math.atan((Math.tan((35 * Math.PI) / 360) * SIZE) / WINDOW) * 180) / Math.PI; // same scale as a 35° view of the window
 
 export function PlanetBlast3D({ phase, onReady }: { phase: BlastPhase; onReady: () => void }) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -38,8 +40,8 @@ export function PlanetBlast3D({ phase, onReady }: { phase: BlastPhase; onReady: 
       renderer.setSize(SIZE, SIZE, false);
       canvas.style.width = `${SIZE}px`;
       canvas.style.height = `${SIZE}px`;
-      canvas.style.left = "0";
-      canvas.style.top = "0";
+      canvas.style.left = `${(WINDOW - SIZE) / 2}px`;
+      canvas.style.top = `${(WINDOW - SIZE) / 2}px`;
       host.appendChild(canvas);
       const k = makeKit(THREE);
 
@@ -48,7 +50,7 @@ export function PlanetBlast3D({ phase, onReady }: { phase: BlastPhase; onReady: 
       const key = new THREE.DirectionalLight(0xffffff, 2.4);
       key.position.set(-3, 4, 6);
       scene.add(key);
-      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+      const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
       camera.position.set(0, 0, 9);
 
       /* ----- planet: two hemispheres sharing a jagged seam ----- */
@@ -208,9 +210,10 @@ export function PlanetBlast3D({ phase, onReady }: { phase: BlastPhase; onReady: 
         planet.position.set(ph === "impact" ? planet.position.x : 0, ph === "impact" ? planet.position.y : 0, 0);
         halves.forEach((h, i) => {
           const side = i === 0 ? -1 : 1;
-          h.position.set(side * open * 2.6, (side < 0 ? -0.6 : 0.5) * open, -open * 0.8);
+          // drift apart and shrink away to nothing (so they never leave the frame)
+          h.position.set(side * open * 2.2, (side < 0 ? -0.5 : 0.45) * open, -open * 0.8);
           h.rotation.set(open * 0.6 * side, open * 1.1 * side, open * 0.5 * side);
-          h.scale.setScalar(1 - open * 0.35);
+          h.scale.setScalar(Math.max(0.001, 1 - open));
           h.visible = open < 0.995;
           ((h.userData.glow as T.Sprite).material as T.SpriteMaterial).opacity = ph === "open" ? Math.max(0, 0.8 - open) : 0;
         });
