@@ -690,43 +690,62 @@ g:hover > .star-hover {
   scale: 1.06;
 }
 
-/* ---------- Journey walker ---------- */
+/* ---------- Journey rider (motorbike) ---------- */
 .walker[data-facing="left"] .walker-inner svg {
   transform: scaleX(-1);
 }
-.w-leg {
-  transform-box: view-box;
-  transform-origin: 30px 56px;
+.wheel {
+  transform-box: fill-box;
+  transform-origin: center;
 }
-.w-arm {
-  transform-box: view-box;
-  transform-origin: 30px 33px;
+.walker[data-walking="1"] .wheel {
+  animation: wheel-spin 0.35s linear infinite;
 }
-.walker[data-walking="1"] .w-leg-f {
-  animation: step 0.5s ease-in-out infinite alternate;
+@keyframes wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
-.walker[data-walking="1"] .w-leg-b {
-  animation: step 0.5s ease-in-out infinite alternate-reverse;
+.walker[data-walking="1"] .bike-body {
+  animation: bike-rumble 0.12s linear infinite alternate;
 }
-.walker[data-walking="1"] .w-arm {
-  animation: step 0.5s ease-in-out infinite alternate-reverse;
+@keyframes bike-rumble {
+  to {
+    transform: translateY(-0.8px);
+  }
 }
-.walker[data-walking="1"] .walker-body {
-  animation: bob 0.25s ease-in-out infinite alternate;
+.puff {
+  fill: #9a9ea8;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
 }
-@keyframes step {
+.walker[data-walking="1"] .puff {
+  animation: puff 0.7s ease-out infinite;
+}
+@keyframes puff {
   from {
-    transform: rotate(-24deg);
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0.95;
+  }
+  60% {
+    opacity: 0.6;
   }
   to {
-    transform: rotate(24deg);
+    transform: translate(-34px, -14px) scale(2.3);
+    opacity: 0;
   }
 }
-@keyframes bob {
-  to {
-    transform: translateY(-1.5px);
-  }
+[data-theme="midnight"] .puff {
+  fill: #dfe2e8;
 }
+.headlight-beam {
+  opacity: 0.18;
+}
+[data-theme="midnight"] .headlight-beam {
+  opacity: 0.45;
+}
+
 
 /* ---------- Planet hovers ---------- */
 .planet-hover {
@@ -825,6 +844,11 @@ g:hover > .star-hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .walker .wheel,
+  .walker .puff,
+  .walker .bike-body {
+    animation: none !important;
+  }
   .planet-glow,
   .blast-badge,
   .page-star,

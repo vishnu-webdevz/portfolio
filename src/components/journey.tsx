@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import type { Job } from "@/content";
 
-/* A winding road down the section. A little walker follows the road as the
-   visitor scrolls, passing one milestone card per job. */
+/* A winding road down the section. The developer rides a motorbike along the
+   road as the visitor scrolls, passing one milestone card per job. */
 
 const ROW = 360; // px per milestone on wide screens
 
@@ -23,12 +23,15 @@ function roadPath(n: number, wide: boolean) {
   return d;
 }
 
-function Walker() {
+/** The developer riding a motorbike (side view, facing right).
+    viewBox 120×90; the wheels touch the ground at y≈86. While the visitor
+    scrolls, the wheels spin, the bike shakes and the exhaust puffs smoke. */
+function Rider() {
   return (
-    <svg viewBox="0 0 60 92" className="w-full" aria-hidden="true">
+    <svg viewBox="0 0 120 90" className="w-full overflow-visible" aria-hidden="true">
       <defs>
-        <filter id="walker-outline" x="-20%" y="-20%" width="140%" height="140%">
-          <feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="g" />
+        <filter id="rider-outline" x="-20%" y="-20%" width="140%" height="140%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="g" />
           <feFlood floodColor="#16120f" />
           <feComposite in2="g" operator="in" result="o" />
           <feMerge>
@@ -37,39 +40,73 @@ function Walker() {
           </feMerge>
         </filter>
       </defs>
-      <ellipse cx="30" cy="89" rx="16" ry="3" fill="#000" opacity="0.2" />
-      <g filter="url(#walker-outline)" className="walker-body">
-        {/* back leg */}
-        <g className="w-leg w-leg-b">
-          <rect x="26" y="54" width="8" height="24" rx="3.5" fill="#1b2536" />
-          <rect x="26" y="74" width="8" height="5" fill="#e0a526" />
-          <path d="M25 79h12c3 0 5 2 5 5H25z" fill="#d9d4c8" />
-        </g>
-        {/* backpack */}
-        <rect x="13" y="30" width="12" height="22" rx="4" fill="#c4532d" />
-        <rect x="15" y="40" width="8" height="6" rx="2" fill="#a8441f" />
-        {/* body */}
-        <rect x="21" y="28" width="19" height="28" rx="7" fill="#f4f1ea" />
-        {/* front leg */}
-        <g className="w-leg w-leg-f">
-          <rect x="26" y="54" width="8" height="24" rx="3.5" fill="#25324a" />
-          <rect x="26" y="74" width="8" height="5" fill="#ffc20e" />
-          <path d="M25 79h12c3 0 5 2 5 5H25z" fill="#f4f1ea" />
-        </g>
-        {/* arm */}
-        <g className="w-arm">
-          <rect x="27" y="31" width="7" height="19" rx="3.5" fill="#e0d6c2" />
-          <circle cx="30.5" cy="51" r="3.5" fill="#c68a5e" />
-        </g>
-        {/* head */}
-        <rect x="28" y="22" width="7" height="7" fill="#a86f47" />
-        <circle cx="32" cy="15" r="11" fill="#c68a5e" />
-        <path d="M21 15c-1-9 6-14 13-13 7 1 10 6 9 11-4-4-10-5-15-3-3 1-5 3-7 5z" fill="#1a1410" />
+      <ellipse cx="60" cy="87" rx="46" ry="3" fill="#000" opacity="0.22" />
+
+      {/* exhaust smoke (behind the bike) */}
+      <g className="smoke" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <circle key={i} className="puff" cx="5" cy="62" r="6" style={{ animationDelay: `${i * 0.14}s` }} />
+        ))}
       </g>
-      {/* face details */}
-      <rect x="34" y="12" width="8" height="6" rx="2" fill="#fff" fillOpacity="0.2" stroke="#1a1410" strokeWidth="1.4" />
-      <circle cx="39" cy="15" r="1.3" fill="#1a1410" />
-      <path d="M36 21q3 2 6 0" stroke="#5a2418" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+
+      <g className="bike-body">
+        {/* wheels */}
+        {[28, 92].map((cx) => (
+          <g key={cx} filter="url(#rider-outline)">
+            <circle cx={cx} cy="71" r="15" fill="#1e1e22" />
+            <circle cx={cx} cy="71" r="9.5" fill="#c9cdd4" />
+            <g className="wheel">
+              <path d={`M${cx - 9} 71h18M${cx} 62v18M${cx - 6.4} 64.6l12.8 12.8M${cx + 6.4} 64.6l-12.8 12.8`} stroke="#6b717c" strokeWidth="1.6" />
+              <circle cx={cx} cy="71" r="3" fill="#f5b800" />
+            </g>
+          </g>
+        ))}
+
+        <g filter="url(#rider-outline)">
+          {/* exhaust pipe */}
+          <path d="M52 66H18c-4 0-6 -1-7 -3" stroke="#9aa1ab" strokeWidth="5" strokeLinecap="round" fill="none" />
+          {/* rear frame + mudguard */}
+          <path d="M14 58c4 -8 14 -11 24 -9l10 10H30z" fill="#b3261e" />
+          {/* engine */}
+          <rect x="44" y="55" width="26" height="14" rx="4" fill="#3a3f4a" />
+          <path d="M48 60h18M48 64h18" stroke="#22262d" strokeWidth="1.6" />
+          {/* front fork */}
+          <path d="M80 38l12 33" stroke="#9aa1ab" strokeWidth="4.5" strokeLinecap="round" />
+          {/* body + fuel tank */}
+          <path d="M34 50c2 -6 10 -8 22 -8h14c7 0 12 -4 16 -6l4 10c-4 6 -12 10 -22 10H38z" fill="#d63a2a" />
+          <path d="M60 42c4 -5 12 -6 20 -4l-2 8H62z" fill="#f5b800" />
+          {/* seat */}
+          <path d="M34 47c3 -4 10 -5 22 -4l-2 5H35z" fill="#16120f" />
+          {/* handlebar + headlight */}
+          <path d="M79 37l-5 -7h-4" stroke="#16120f" strokeWidth="3" strokeLinecap="round" fill="none" />
+          <path d="M88 38c5 -1 9 2 9 6s-4 6 -8 5z" fill="#ffe27a" />
+        </g>
+        <path className="headlight-beam" d="M97 42l20 -6v16z" fill="#ffe27a" />
+
+        {/* ---- rider ---- */}
+        <g filter="url(#rider-outline)">
+          {/* backpack */}
+          <rect x="33" y="22" width="11" height="17" rx="4" fill="#c4532d" transform="rotate(-14 38 30)" />
+          {/* leg: thigh to knee, shin to foot peg */}
+          <path d="M44 44l18 2" stroke="#25324a" strokeWidth="8" strokeLinecap="round" />
+          <path d="M62 46l-3 12" stroke="#25324a" strokeWidth="7" strokeLinecap="round" />
+          <path d="M55 58h10c3 0 4 2 4 4H55z" fill="#f4f1ea" />
+          <rect x="56" y="54" width="6" height="4" fill="#ffc20e" />
+          {/* torso, leaning forward */}
+          <path d="M40 46l6 -22c1 -4 6 -6 10 -4l5 3 -6 25z" fill="#f4f1ea" />
+          {/* arm to the handlebar */}
+          <path d="M55 26l12 8 6 -2" stroke="#e0d6c2" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <circle cx="74" cy="31" r="3.2" fill="#c68a5e" />
+          {/* head + helmet */}
+          <circle cx="60" cy="13" r="9" fill="#c68a5e" />
+          <path d="M50 13c0 -8 5 -12 11 -12s10 4 10 10c-6 -1 -12 -1 -21 2z" fill="#f5b800" />
+          <path d="M52 8c3 -3 8 -4 12 -3" stroke="#fff3c4" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        </g>
+        {/* face: glasses + smile */}
+        <rect x="61" y="11" width="7" height="5" rx="1.8" fill="#fff" fillOpacity="0.25" stroke="#1a1410" strokeWidth="1.3" />
+        <circle cx="65.5" cy="13.5" r="1.1" fill="#1a1410" />
+        <path d="M62 18.5q3 2 6 0" stroke="#5a2418" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+      </g>
     </svg>
   );
 }
@@ -175,7 +212,7 @@ export function Journey({ items }: { items: Job[] }) {
         })}
       </ol>
 
-      {/* the walker */}
+      {/* the rider on his motorbike */}
       <div
         ref={walkerRef}
         data-walking="0"
@@ -183,8 +220,8 @@ export function Journey({ items }: { items: Job[] }) {
         className="walker pointer-events-none absolute left-0 top-0 z-20 will-change-transform"
         aria-hidden="true"
       >
-        <div className="walker-inner -ml-[26px] -mt-[78px] w-[52px] md:-ml-[32px] md:-mt-[96px] md:w-[64px]">
-          <Walker />
+        <div className="walker-inner -ml-[36px] -mt-[52px] w-[72px] md:-ml-[56px] md:-mt-[80px] md:w-[112px]">
+          <Rider />
         </div>
       </div>
     </div>
