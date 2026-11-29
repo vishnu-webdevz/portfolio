@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
+import { Bike3D, type BikeMotion } from "./bike-3d";
 import type { Job } from "@/content";
 
 /* A winding road down the section. The developer rides a motorbike along the
    road as the visitor scrolls, passing one milestone card per job. */
 
 const ROW = 360; // px per milestone on wide screens
-const MAX_TILT = 32; // degrees the bike may lean into the slope
 
 // Road x-position (0–100 %) at progress p (0–1) through the rows.
 function roadX(p: number, n: number, wide: boolean) {
@@ -24,6 +24,8 @@ function roadPath(n: number, wide: boolean) {
   return d;
 }
 
+/** Flat fallback: the developer riding a motorbike (side view, facing right),
+    shown until the 3D bike has loaded, or if the device has no WebGL. */
 /** The developer riding a motorbike (side view, facing right).
     viewBox 120×90; the wheels touch the ground at y≈86. While the visitor
     scrolls, the wheels spin, the bike shakes and the exhaust puffs smoke. */
@@ -115,7 +117,12 @@ function Rider() {
 export function Journey({ items }: { items: Job[] }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const walkerRef = useRef<HTMLDivElement>(null);
+  const motion = useRef<BikeMotion>({ dx: 1, dy: 0, dist: 0, moving: false, wide: true });
   const n = items.length;
+  // Hide the flat fallback bike once the 3D one is on screen.
+  const on3DReady = useCallback(() => {
+    if (walkerRef.current) walkerRef.current.dataset.bike3d = "1";
+  }, []);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -136,27 +143,25 @@ export function Journey({ items }: { items: Job[] }) {
       walker.style.transform = `translate(${x}px, ${y}px)`;
       // On mobile the road only wiggles, so keep facing the cards (right).
       walker.dataset.facing = wide && ahead < -0.001 ? "left" : "right";
-      // Follow the road like a real bike: through a bend the bike swings round
-      // (yaw 0° = facing right, 180° = facing left) instead of flipping, and it
-      // leans nose-down with the slope, easing off as it turns. Level on
-      // mobile, where the road runs straight down.
-      if (wide) {
+      // Hand the road's heading (in screen pixels) and the distance ridden to
+      // the 3D bike, which turns and spins its wheels to match.
+      {
         const e = 0.004;
         const p0 = Math.min(p, 1 - e);
-        const dx = ((roadX(p0 + e, n, true) - roadX(p0, n, true)) / 100) * r.width;
-        const dy = e * r.height;
-        const dir = dx / Math.hypot(dx, dy); // 1 = heading right, -1 = heading left
-        const pitch = Math.min(MAX_TILT, (Math.atan2(dy, Math.abs(dx)) * 180) / Math.PI);
-        walker.style.setProperty("--tilt", `${(pitch * dir).toFixed(2)}deg`);
-        walker.style.setProperty("--yaw", `${((Math.acos(dir) * 180) / Math.PI).toFixed(2)}deg`);
-      } else {
-        walker.style.setProperty("--tilt", "0deg");
-        walker.style.setProperty("--yaw", "0deg");
+        const m = motion.current;
+        m.dx = ((roadX(p0 + e, n, wide) - roadX(p0, n, wide)) / 100) * r.width;
+        m.dy = e * r.height;
+        m.wide = wide;
+        if (last >= 0) m.dist += Math.abs(p - last) * r.height;
       }
       if (last >= 0 && Math.abs(p - last) > 0.0005) {
         walker.dataset.walking = "1";
+        motion.current.moving = true;
         clearTimeout(idle);
-        idle = setTimeout(() => (walker.dataset.walking = "0"), 180);
+        idle = setTimeout(() => {
+          walker.dataset.walking = "0";
+          motion.current.moving = false;
+        }, 180);
       }
       last = p;
     };
@@ -241,6 +246,7 @@ export function Journey({ items }: { items: Job[] }) {
         <div className="walker-inner -ml-[36px] -mt-[52px] w-[72px] md:-ml-[56px] md:-mt-[80px] md:w-[112px]">
           <Rider />
         </div>
+        <Bike3D motion={motion} onReady={on3DReady} />
       </div>
     </div>
   );

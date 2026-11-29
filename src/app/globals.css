@@ -691,18 +691,12 @@ g:hover > .star-hover {
 }
 
 /* ---------- Journey rider (motorbike) ---------- */
-/* Lean with the road: pivot where the wheels touch the ground (x 50%, y ≈ 95%). */
-.walker-inner {
-  transform: rotate(var(--tilt, 0deg));
-  transform-origin: 50% 95%;
-  transition: transform 160ms linear;
+.walker[data-facing="left"] .walker-inner svg {
+  transform: scaleX(-1);
 }
-/* Swing round through bends (yaw) instead of flipping; past 90° the mirrored
-   back face shows, so the bike faces left. */
-.walker-inner svg {
-  transform: perspective(600px) rotateY(var(--yaw, 0deg));
-  transform-origin: 50% 95%;
-  transition: transform 160ms linear;
+/* Once the 3D bike is on screen, hide the flat fallback. */
+.walker[data-bike3d="1"] .walker-inner {
+  visibility: hidden;
 }
 .wheel {
   transform-box: fill-box;
