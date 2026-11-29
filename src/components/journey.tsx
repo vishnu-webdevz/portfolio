@@ -135,20 +135,23 @@ export function Journey({ items }: { items: Job[] }) {
       const ahead = roadX(Math.min(1, p + 0.002), n, wide) - roadX(p, n, wide);
       walker.style.transform = `translate(${x}px, ${y}px)`;
       // On mobile the road only wiggles, so keep facing the cards (right).
-      const facingLeft = wide && ahead < -0.001;
-      walker.dataset.facing = facingLeft ? "left" : "right";
-      // Tilt the bike to the road's slope (in screen pixels) so it sits on the
-      // road. Capped so it doesn't stand on its nose at the bends; level on
+      walker.dataset.facing = wide && ahead < -0.001 ? "left" : "right";
+      // Follow the road like a real bike: through a bend the bike swings round
+      // (yaw 0° = facing right, 180° = facing left) instead of flipping, and it
+      // leans nose-down with the slope, easing off as it turns. Level on
       // mobile, where the road runs straight down.
       if (wide) {
         const e = 0.004;
         const p0 = Math.min(p, 1 - e);
         const dx = ((roadX(p0 + e, n, true) - roadX(p0, n, true)) / 100) * r.width;
         const dy = e * r.height;
-        const slope = Math.min(MAX_TILT, (Math.atan2(dy, Math.abs(dx)) * 180) / Math.PI);
-        walker.style.setProperty("--tilt", `${facingLeft ? -slope : slope}deg`);
+        const dir = dx / Math.hypot(dx, dy); // 1 = heading right, -1 = heading left
+        const pitch = Math.min(MAX_TILT, (Math.atan2(dy, Math.abs(dx)) * 180) / Math.PI);
+        walker.style.setProperty("--tilt", `${(pitch * dir).toFixed(2)}deg`);
+        walker.style.setProperty("--yaw", `${((Math.acos(dir) * 180) / Math.PI).toFixed(2)}deg`);
       } else {
         walker.style.setProperty("--tilt", "0deg");
+        walker.style.setProperty("--yaw", "0deg");
       }
       if (last >= 0 && Math.abs(p - last) > 0.0005) {
         walker.dataset.walking = "1";
