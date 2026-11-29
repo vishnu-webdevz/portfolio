@@ -694,6 +694,12 @@ g:hover > .star-hover {
 .walker[data-facing="left"] .walker-inner svg {
   transform: scaleX(-1);
 }
+/* Lean with the road: pivot where the wheels touch the ground (x 50%, y ≈ 95%). */
+.walker-inner {
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 95%;
+  transition: transform 160ms linear;
+}
 .wheel {
   transform-box: fill-box;
   transform-origin: center;

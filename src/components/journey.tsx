@@ -7,6 +7,7 @@ import type { Job } from "@/content";
    road as the visitor scrolls, passing one milestone card per job. */
 
 const ROW = 360; // px per milestone on wide screens
+const MAX_TILT = 32; // degrees the bike may lean into the slope
 
 // Road x-position (0–100 %) at progress p (0–1) through the rows.
 function roadX(p: number, n: number, wide: boolean) {
@@ -134,7 +135,21 @@ export function Journey({ items }: { items: Job[] }) {
       const ahead = roadX(Math.min(1, p + 0.002), n, wide) - roadX(p, n, wide);
       walker.style.transform = `translate(${x}px, ${y}px)`;
       // On mobile the road only wiggles, so keep facing the cards (right).
-      walker.dataset.facing = wide && ahead < -0.001 ? "left" : "right";
+      const facingLeft = wide && ahead < -0.001;
+      walker.dataset.facing = facingLeft ? "left" : "right";
+      // Tilt the bike to the road's slope (in screen pixels) so it sits on the
+      // road. Capped so it doesn't stand on its nose at the bends; level on
+      // mobile, where the road runs straight down.
+      if (wide) {
+        const e = 0.004;
+        const p0 = Math.min(p, 1 - e);
+        const dx = ((roadX(p0 + e, n, true) - roadX(p0, n, true)) / 100) * r.width;
+        const dy = e * r.height;
+        const slope = Math.min(MAX_TILT, (Math.atan2(dy, Math.abs(dx)) * 180) / Math.PI);
+        walker.style.setProperty("--tilt", `${facingLeft ? -slope : slope}deg`);
+      } else {
+        walker.style.setProperty("--tilt", "0deg");
+      }
       if (last >= 0 && Math.abs(p - last) > 0.0005) {
         walker.dataset.walking = "1";
         clearTimeout(idle);
