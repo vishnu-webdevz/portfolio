@@ -58,8 +58,8 @@ const STARS = (() => {
 const C = {
   cream: 0xf4f1ea,
   shade: 0xe0d6c2,
-  skin: 0xc68a5e,
-  skinDark: 0xa86f47,
+  skin: 0xf2c9a5,
+  skinDark: 0xd9a47f,
   hair: 0x1a1410,
   jeans: 0x25324a,
   gold: 0xf5b800,

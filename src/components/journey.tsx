@@ -99,9 +99,9 @@ function Rider() {
           <path d="M40 46l6 -22c1 -4 6 -6 10 -4l5 3 -6 25z" fill="#f4f1ea" />
           {/* arm to the handlebar */}
           <path d="M55 26l12 8 6 -2" stroke="#e0d6c2" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <circle cx="74" cy="31" r="3.2" fill="#c68a5e" />
+          <circle cx="74" cy="31" r="3.2" fill="#f2c9a5" />
           {/* head + helmet */}
-          <circle cx="60" cy="13" r="9" fill="#c68a5e" />
+          <circle cx="60" cy="13" r="9" fill="#f2c9a5" />
           <path d="M50 13c0 -8 5 -12 11 -12s10 4 10 10c-6 -1 -12 -1 -21 2z" fill="#f5b800" />
           <path d="M52 8c3 -3 8 -4 12 -3" stroke="#fff3c4" strokeWidth="1.6" fill="none" strokeLinecap="round" />
         </g>

@@ -121,7 +121,7 @@ export function Bike3D({ motion, onReady }: Props) {
         cream: 0xf4f1ea,
         sleeve: 0xe0d6c2,
         jeans: 0x25324a,
-        skin: 0xc68a5e,
+        skin: 0xf2c9a5,
         pack: 0xc4532d,
       };
 

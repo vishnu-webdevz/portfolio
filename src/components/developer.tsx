@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-const SKIN = "#c68a5e";
-const SKIN_DARK = "#a86f47";
+const SKIN = "#f2c9a5";
+const SKIN_DARK = "#d9a47f";
 const HAIR = "#1a1410";
 const HOODIE = "#f4f1ea";
 const HOODIE_SHADE = "#e0d6c2";
