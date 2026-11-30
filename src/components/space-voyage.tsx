@@ -31,6 +31,8 @@ type Props = {
   onReady: () => void;
 };
 
+const RIDER = 1.25; // rider size relative to the rocket
+
 const C = {
   white: 0xfdfdfd,
   red: 0xd63a2a,
@@ -72,9 +74,6 @@ function buildRocket(THREE: Three, k: Kit) {
   body.add(port);
   part(port, new THREE.TorusGeometry(9, 2, 10, 28), toon(C.steel), [0, 0, 0], [0, 0, 0], null);
   part(port, new THREE.CircleGeometry(8.2, 28), new THREE.MeshBasicMaterial({ color: C.glass }), [0, 0, -0.6], [0, 0, 0], null);
-  part(port, new THREE.SphereGeometry(5.2, 16, 12), toon(C.skin), [0, -1.4, -0.2], [0, 0, 0], null);
-  part(port, new THREE.SphereGeometry(5.6, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), toon(C.gold), [0, 0.6, -0.3], [-0.2, 0, 0], null);
-  part(port, new THREE.BoxGeometry(7.5, 1.6, 1), new THREE.MeshBasicMaterial({ color: C.ink }), [0, -1.2, 4.6], [0, 0, 0], null);
   const glint = new THREE.Mesh(new THREE.CircleGeometry(2, 12), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 }));
   glint.position.set(-4, 4, 0.6);
   port.add(glint);
@@ -92,7 +91,40 @@ function buildRocket(THREE: Three, k: Kit) {
   glow.position.y = -14;
   flame.add(glow, outer, inner);
   rocket.add(flame);
-  return { rocket, body, flame, glow };
+
+  // ---- the developer riding on top (astride, facing the nose = +Y) ----
+  // Built on the +X side; flipped with scale.x so he's always on the upper side.
+  const rider = new THREE.Group();
+  rider.scale.set(RIDER, RIDER, RIDER);
+  rocket.add(rider);
+  const { limb } = k;
+  const jeans = toon(0x25324a);
+  const hoodie = toon(C.white);
+  const skin = toon(C.skin);
+  // legs over both sides: thighs forward, shins hanging down the hull
+  for (const z of [-7, 7]) {
+    limb(rider, [15, -6, z * 0.6], [14, 5, z * 1.5], 3.6, jeans);
+    limb(rider, [14, 5, z * 1.5], [5, 6, z * 2.2], 3.2, jeans);
+    part(rider, new THREE.BoxGeometry(4, 7, 4.5), toon(0xf4f1ea), [3, 8.5, z * 2.2]);
+  }
+  // torso leaning forward, white hoodie
+  limb(rider, [16, -6, 0], [31, 2, 0], 6.5, hoodie);
+  // arms reaching forward to grip the hull near the nose
+  for (const z of [-5, 5]) {
+    limb(rider, [29, 1, z], [22, 14, z * 1.4], 2.6, hoodie);
+    part(rider, new THREE.SphereGeometry(2.4, 10, 8), skin, [21, 15.5, z * 1.4], [0, 0, 0], null);
+  }
+  // head with glasses and the yellow cap
+  const head = new THREE.Group();
+  head.position.set(38, 6, 0);
+  rider.add(head);
+  part(head, new THREE.SphereGeometry(6.5, 18, 14), skin, [0, 0, 0]);
+  const cap = part(head, new THREE.SphereGeometry(7, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), toon(C.gold), [0.8, 0, 0], [0, 0, -Math.PI / 2 + 0.15]);
+  cap.scale.set(1, 0.85, 1);
+  part(head, new THREE.CylinderGeometry(5.2, 5.2, 0.9, 18, 1, false, -Math.PI / 2, Math.PI), toon(0xe0a500), [2.2, 4.5, 0], [0, 0, -0.35], null); // brim
+  for (const z of [-2.6, 2.6]) part(head, new THREE.TorusGeometry(1.9, 0.45, 6, 14), toon(C.ink), [-1.2, 3.2, z + (z > 0 ? 3.3 : -3.3) * 0], [0, Math.PI / 2, 0], null);
+  part(head, new THREE.BoxGeometry(1.4, 1.2, 9), toon(C.ink), [-1.2, 3.2, 0], [0, 0, 0], null);
+  return { rocket, body, flame, glow, rider };
 }
 
 function buildStop(THREE: Three, k: Kit, i: number, last: boolean) {
@@ -225,6 +257,7 @@ export function SpaceVoyage({ wrap, voyage, onReady }: Props) {
       let visible = false;
       let last = performance.now();
       let angle = 0;
+      let side = 1;
       let emit = 0;
       let readySent = false;
       const tmp = new THREE.Vector3();
@@ -236,7 +269,7 @@ export function SpaceVoyage({ wrap, voyage, onReady }: Props) {
         const t = now / 1000;
         const v = voyage.current;
         const wr = wrapEl.getBoundingClientRect();
-        const scale = v.wide ? 1.15 : 0.78;
+        const scale = v.wide ? 0.95 : 0.62;
 
         // rocket: position, nose along the route, roll while flying
         toWorld(wr.left + v.x, wr.top + v.y, tmp);
@@ -247,6 +280,11 @@ export function SpaceVoyage({ wrap, voyage, onReady }: Props) {
         diff = Math.atan2(Math.sin(diff), Math.cos(diff));
         angle += diff * Math.min(1, dt * 8);
         ship.rocket.rotation.set(0.12, 0, angle);
+        // local +X points up on screen when sin(angle) > 0
+        const up = Math.sin(angle);
+        if (Math.abs(up) > 0.3) side = up > 0 ? 1 : -1;
+        ship.rider.scale.x += (side * RIDER - ship.rider.scale.x) * Math.min(1, dt * 8);
+        if (!reduce) ship.rider.position.x = v.moving ? Math.sin(t * 18) * 0.4 : 0;
         if (!reduce) ship.body.rotation.y += dt * (v.moving ? 2.6 : 0.5);
         const thrust = v.moving ? 1 : 0.45;
         const flick = reduce ? 1 : 0.85 + Math.sin(t * 40) * 0.1 + Math.sin(t * 23) * 0.06;
