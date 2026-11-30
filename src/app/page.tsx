@@ -253,9 +253,9 @@ export default function Home() {
 
         {/* ---------- Journey ---------- */}
         {hasJourney && (
-          <section id="journey" className="topo relative overflow-hidden">
+          <section id="journey" data-theme="midnight" className="space-panel relative overflow-hidden">
             <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-              <SectionHeader center index="01" eyebrow="The road so far" title="Career journey" description="Seven years, five roles. Scroll and walk the road with me." />
+              <SectionHeader center index="01" eyebrow="Mission log" title="Career trajectory" description="Seven years, five stops. Scroll to fly the route with me." />
               <div className="mt-24 sm:mt-28">
                 <Journey items={experience} />
               </div>

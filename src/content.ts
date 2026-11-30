@@ -47,7 +47,7 @@ export type Job = {
   highlights?: string[];
 };
 
-// Fill from LinkedIn (newest last, so the walk goes forward in time).
+// Fill from LinkedIn (newest last, so the flight goes forward in time).
 // The Journey section stays hidden while this is empty.
 export const experience: Job[] = [
   {
@@ -55,7 +55,7 @@ export const experience: Job[] = [
     role: "Frontend Web Developer",
     company: "iOSYS Software",
     location: "Bengaluru · On-site",
-    summary: "Where the road started: building responsive front-end interfaces with HTML, CSS, JavaScript and Bootstrap, plus WordPress and HubSpot pages.",
+    summary: "Where the mission launched: building responsive front-end interfaces with HTML, CSS, JavaScript and Bootstrap, plus WordPress and HubSpot pages.",
     highlights: ["HTML5", "CSS3", "WordPress", "HubSpot", "JavaScript", "jQuery", "Bootstrap 3 & 4"],
   },
   {
