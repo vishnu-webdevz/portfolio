@@ -2,6 +2,12 @@
 
 export const site = {
   name: "Vishnu",
+  fullName: "Vishnu Vardhan",
+  // What Google shows in search results (keep the title under ~60 characters
+  // and the description under ~160).
+  seoTitle: "Vishnu Vardhan — Senior Next.js & WordPress Developer, Bengaluru",
+  seoDescription:
+    "Vishnu Vardhan is a senior web developer at SaaS Labs in Bengaluru, building fast websites with Next.js, headless CMS and WordPress, and AI-assisted development with Claude and Cursor.",
   url: "https://vishnuvardhan.net",
   tagline: ["Senior SDE · Web", "UI Builder", "Problem Solver"],
   role: "Senior SDE – Web",
@@ -11,7 +17,7 @@ export const site = {
   // What bursts out of the planet in the hero (the skills list lives in Toolbox).
   strengths: ["Pixel-perfect UI", "Accessible by default", "AI-accelerated", "Easy-to-edit CMS", "Reusable sections"],
   intro:
-    "7+ years of building for the web — from WordPress sites to Next.js products. I turn rough ideas into fast, accessible websites people enjoy using, and I use AI tools like Claude and Cursor to ship them faster.",
+    "Senior web developer in Bengaluru with 7+ years of building for the web — from WordPress sites to Next.js products on a headless CMS. I turn rough ideas into fast, accessible websites people enjoy using, and I use AI tools like Claude and Cursor to ship them faster.",
   email: "vishnumaruthi21@gmail.com",
   resumeUrl: "/vishnu-resume.pdf",
   socials: [

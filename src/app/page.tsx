@@ -114,10 +114,43 @@ function SectionHeader({
   );
 }
 
+// Structured data (schema.org) so search engines understand who this site is about.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.fullName,
+      alternateName: site.name,
+      url: site.url,
+      email: `mailto:${site.email}`,
+      jobTitle: "Senior Software Development Engineer – Web",
+      worksFor: { "@type": "Organization", name: site.company },
+      address: { "@type": "PostalAddress", addressLocality: site.location, addressRegion: "Karnataka", addressCountry: "IN" },
+      sameAs: site.socials.map((s) => s.href),
+      knowsAbout: ["Next.js", "React", "Tailwind CSS", "Headless CMS", "WordPress", "HubSpot", "JavaScript", "Web performance", "Accessibility", "AI-assisted development", "Claude", "Cursor"],
+      description: site.seoDescription,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.fullName,
+      author: { "@id": `${site.url}/#person` },
+      inLanguage: "en",
+    },
+  ],
+};
+
 export default function Home() {
   const posts = getAllPosts().slice(0, 3);
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
@@ -255,7 +288,7 @@ export default function Home() {
         {hasJourney && (
           <section id="journey" data-theme="midnight" className="space-panel relative overflow-hidden">
             <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-              <SectionHeader center index="01" eyebrow="Mission log" title="Career trajectory" description="Seven years, five stops. Scroll to fly the route with me." />
+              <SectionHeader center index="01" eyebrow="Mission log" title="Career trajectory" description="Seven years building websites in Bengaluru, five stops. Scroll to fly the route with me." />
               <div className="mt-24 sm:mt-28">
                 <Journey items={experience} />
               </div>
@@ -266,7 +299,7 @@ export default function Home() {
         {/* ---------- Toolbox ---------- */}
         <section id="skills" className="relative border-t border-line">
           <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-            <SectionHeader index="02" eyebrow="Toolbox" title="What I build with" description="The languages, frameworks and habits I use every day." />
+            <SectionHeader index="02" eyebrow="Toolbox" title="What I build with" description="Next.js, Tailwind CSS, headless CMS and WordPress — the stack and habits I use every day." />
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {skills.map((group, gi) => (
                 <div key={group.group} className="card p-6">
@@ -399,7 +432,7 @@ export default function Home() {
 
       <footer className="border-t border-inverse-line bg-inverse text-inverse-muted">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-7 font-mono text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>© 2026 {site.name}. Built with Next.js &amp; Tailwind CSS.</p>
+          <p>© 2026 {site.fullName}. Built with Next.js &amp; Tailwind CSS.</p>
           <a href="#top" className="hover:text-accent">Back to top ↑</a>
         </div>
       </footer>

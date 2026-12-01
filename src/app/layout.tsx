@@ -7,13 +7,34 @@ import "./globals.css";
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-const title = `${site.name} — ${site.tagline[0]}`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title,
-  description: site.intro,
-  openGraph: { title, description: site.intro, type: "website" },
+  title: site.seoTitle,
+  description: site.seoDescription,
+  applicationName: site.fullName,
+  authors: [{ name: site.fullName, url: site.url }],
+  creator: site.fullName,
+  keywords: [
+    "Vishnu Vardhan",
+    "Next.js developer Bengaluru",
+    "Next.js developer Bangalore",
+    "senior frontend developer Bengaluru",
+    "WordPress developer Bangalore",
+    "headless CMS developer India",
+    "WordPress to Next.js migration",
+    "AI-assisted web development",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.fullName,
+    locale: "en_IN",
+    title: site.seoTitle,
+    description: site.seoDescription,
+  },
+  twitter: { card: "summary_large_image", title: site.seoTitle, description: site.seoDescription },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

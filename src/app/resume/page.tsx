@@ -16,7 +16,7 @@ export default function Resume() {
         {/* header */}
         <header className="flex items-end justify-between gap-6 border-b-[3px] border-ink pb-4">
           <div>
-            <h1 className="font-display text-[30pt] uppercase leading-none">{site.name} Vardhan</h1>
+            <h1 className="font-display text-[30pt] uppercase leading-none">{site.fullName}</h1>
             <p className="mt-1 text-[11pt] font-extrabold uppercase tracking-[0.12em] text-oxblood">
               {site.role} · {site.company}
             </p>

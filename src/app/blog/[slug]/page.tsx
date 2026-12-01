@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   if (!post) return {};
   const url = `/blog/${post.slug}`;
   return {
-    title: `${post.title} — ${site.name}`,
+    title: `${post.title} — ${site.fullName}`,
     description: post.excerpt,
     keywords: post.tags,
     authors: [{ name: post.author }],
