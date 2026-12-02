@@ -5,11 +5,11 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { FeaturedPostCard, PostCard } from "@/components/post-card";
 
 export const metadata: Metadata = {
-  title: `Blog — ${site.fullName}, Next.js & WordPress Developer`,
+  title: `Blog — ${site.brand}, Next.js & WordPress Developer`,
   description: "Notes on building fast websites: headless WordPress, Next.js, design systems and AI-assisted development.",
   alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
   openGraph: {
-    title: `Blog — ${site.fullName}`,
+    title: `Blog — ${site.brand}`,
     description: "Notes on building fast websites: headless WordPress, Next.js, design systems and AI-assisted development.",
     type: "website",
     url: "/blog",

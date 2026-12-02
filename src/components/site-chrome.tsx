@@ -19,10 +19,10 @@ export function Logo() {
   return (
     <Link href="/" className="group block w-fit">
       <p className="flex items-center gap-2 text-[1.5rem] font-semibold tracking-[-0.04em] sm:text-[1.65rem]">
-        <span className="grid size-8 place-items-center rounded-md bg-accent font-mono text-sm font-semibold text-accent-ink" aria-hidden="true">
+        <span className="grid size-8 shrink-0 place-items-center rounded-md bg-accent font-mono text-sm font-semibold text-accent-ink" aria-hidden="true">
           V
         </span>
-        {site.name.toLowerCase()}
+        {site.brand}
         <span className="text-accent">.</span>
       </p>
     </Link>

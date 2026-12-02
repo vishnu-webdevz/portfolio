@@ -122,7 +122,7 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${site.url}/#person`,
       name: site.fullName,
-      alternateName: site.name,
+      alternateName: [site.brand, site.name],
       url: site.url,
       email: `mailto:${site.email}`,
       jobTitle: "Senior Software Development Engineer – Web",
@@ -136,7 +136,8 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${site.url}/#website`,
       url: site.url,
-      name: site.fullName,
+      name: site.brand,
+      alternateName: [site.fullName, "vishnuvardhan.net"],
       author: { "@id": `${site.url}/#person` },
       inLanguage: "en",
     },
@@ -181,10 +182,10 @@ export default function Home() {
           <div className="flex flex-col gap-5 border-b border-line pb-5 pt-6 sm:pt-[108px] xl:flex-row xl:items-end xl:justify-between xl:pt-[92px]">
             <a href="#top" className="group block max-w-full pr-[150px] sm:w-fit sm:pr-0">
               <p className="flex items-center gap-2 text-[1.65rem] font-semibold tracking-[-0.04em] sm:text-3xl">
-                <span className="grid size-8 place-items-center rounded-md bg-accent font-mono text-sm font-semibold text-accent-ink sm:size-9" aria-hidden="true">
+                <span className="grid size-8 shrink-0 place-items-center rounded-md bg-accent font-mono text-sm font-semibold text-accent-ink sm:size-9" aria-hidden="true">
                   V
                 </span>
-                {site.name.toLowerCase()}
+                {site.brand}
                 <span className="text-accent">.</span>
               </p>
               <p className="mt-1.5 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-muted sm:text-xs">

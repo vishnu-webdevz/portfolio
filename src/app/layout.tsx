@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.seoTitle,
   description: site.seoDescription,
-  applicationName: site.fullName,
+  applicationName: site.brand,
   authors: [{ name: site.fullName, url: site.url }],
   creator: site.fullName,
   keywords: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: site.fullName,
+    siteName: site.brand,
     locale: "en_IN",
     title: site.seoTitle,
     description: site.seoDescription,
