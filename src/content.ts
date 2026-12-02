@@ -3,10 +3,10 @@
 export const site = {
   name: "Vishnu",
   fullName: "Vishnu Vardhan",
-  brand: "vishnuvardhan", // the site name (one word, like the domain)
+  brand: "Vishnuvardhan", // the site name (one word, like the domain)
   // What Google shows in search results (keep the title under ~60 characters
   // and the description under ~160).
-  seoTitle: "vishnuvardhan — Senior Next.js & WordPress Developer, Bengaluru",
+  seoTitle: "Vishnuvardhan — Senior Next.js & WordPress Developer, Bengaluru",
   seoDescription:
     "Vishnu Vardhan is a senior web developer at SaaS Labs in Bengaluru, building fast websites with Next.js, headless CMS and WordPress, and AI-assisted development with Claude and Cursor.",
   url: "https://vishnuvardhan.net",
