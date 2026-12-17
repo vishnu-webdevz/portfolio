@@ -84,6 +84,8 @@ export function ChatWidget() {
   const [id] = useState(() => (typeof window === "undefined" ? "" : chatId()));
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
 
   const transport = useMemo(
     () =>
@@ -120,10 +122,18 @@ export function ChatWidget() {
 
   useEffect(() => {
     if (!open) return;
-    inputRef.current?.focus();
+    const panel = panelRef.current;
+    const launcher = launcherRef.current;
+    // Wait until the panel has started to appear: hidden elements cannot take focus.
+    const focusTimer = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 80);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKey);
+      // Don't leave focus inside the hidden panel: hand it back to the robot.
+      if (panel?.contains(document.activeElement)) launcher?.focus({ preventScroll: true });
+    };
   }, [open]);
 
   function send(text: string) {
@@ -143,12 +153,20 @@ export function ChatWidget() {
   })();
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
-      {open && (
-        <section
+    <div className="fixed bottom-4 right-4 z-50 sm:bottom-6 sm:right-6">
+      {/* Stays mounted so it can animate: slides up from the robot when opening,
+          back down when closing. "invisible" also hides it from keyboard and
+          screen readers while closed. */}
+      <section
+          ref={panelRef}
           id="chat-panel"
           aria-label="Chat with Vishnu's assistant"
-          className="flex h-[min(560px,calc(100dvh-8.5rem))] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border border-line-strong bg-surface text-fg shadow-[var(--shadow)] sm:w-[380px]"
+          aria-hidden={!open}
+          className={`absolute bottom-full right-0 mb-3 flex h-[min(560px,calc(100dvh-8.5rem))] w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden rounded-xl border border-line-strong bg-surface text-fg shadow-[var(--shadow)] transition-[opacity,translate,scale,visibility] motion-reduce:transition-none sm:w-[380px] ${
+            open
+              ? "visible translate-y-0 scale-100 opacity-100 duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              : "pointer-events-none invisible translate-y-8 scale-95 opacity-0 duration-200 ease-in"
+          }`}
         >
           <header className="flex items-center justify-between gap-3 border-b border-line bg-bg-alt px-4 py-3">
             <div className="flex items-center gap-2.5">
@@ -164,7 +182,7 @@ export function ChatWidget() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-bg hover:text-fg"
+              className="cursor-pointer grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-bg hover:text-fg"
               aria-label="Close chat"
             >
               <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -185,7 +203,7 @@ export function ChatWidget() {
                       key={s}
                       type="button"
                       onClick={() => send(s)}
-                      className="rounded-full border border-line px-3 py-1.5 text-left text-xs text-fg transition-colors hover:border-accent hover:bg-accent-soft"
+                      className="cursor-pointer rounded-full border border-line px-3 py-1.5 text-left text-xs text-fg transition-colors hover:border-accent hover:bg-accent-soft"
                     >
                       {s}
                     </button>
@@ -255,7 +273,7 @@ export function ChatWidget() {
               <button
                 type="button"
                 onClick={() => stop()}
-                className="h-10 rounded-md border border-line px-3 text-sm font-medium text-fg hover:bg-bg-alt"
+                className="cursor-pointer h-10 rounded-md border border-line px-3 text-sm font-medium text-fg hover:bg-bg-alt"
               >
                 Stop
               </button>
@@ -263,31 +281,32 @@ export function ChatWidget() {
               <button
                 type="submit"
                 disabled={!input.trim()}
-                className="h-10 rounded-md bg-accent px-4 text-sm font-semibold text-accent-ink transition-opacity disabled:opacity-40"
+                className="cursor-pointer h-10 rounded-md bg-accent px-4 text-sm font-semibold text-accent-ink transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Send
               </button>
             )}
           </form>
         </section>
-      )}
 
       <div className="flex items-end gap-1">
-        {!open && (
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            onMouseEnter={() => setHover(true)}
-            onMouseLeave={() => setHover(false)}
-            tabIndex={-1}
-            className="relative mb-9 hidden rounded-2xl rounded-br-sm border border-line-strong bg-surface px-3.5 py-2 text-left text-sm text-fg shadow-[var(--shadow)] transition-transform hover:-translate-y-0.5 sm:block"
-          >
-            <span className="block font-semibold leading-tight">Hi! I&apos;m Vishnu&apos;s assistant</span>
-            <span className="block text-xs text-muted">Ask me about his work →</span>
-          </button>
-        )}
         <button
           type="button"
+          onClick={() => setOpen(true)}
+          onMouseEnter={() => setHover(true)}
+          onMouseLeave={() => setHover(false)}
+          tabIndex={-1}
+          aria-hidden="true"
+          className={`cursor-pointer relative mb-9 hidden origin-bottom-right rounded-2xl rounded-br-sm border border-line-strong bg-surface px-3.5 py-2 text-left text-sm text-fg shadow-[var(--shadow)] transition-[opacity,translate,scale,visibility] duration-300 motion-reduce:transition-none sm:block ${
+            open ? "pointer-events-none invisible translate-x-3 scale-90 opacity-0" : "visible hover:-translate-y-0.5 opacity-100"
+          }`}
+        >
+          <span className="block font-semibold leading-tight">Hi! I&apos;m Vishnu&apos;s assistant</span>
+          <span className="block text-xs text-muted">Ask me about his work →</span>
+        </button>
+        <button
+          type="button"
+          ref={launcherRef}
           onClick={() => setOpen((o) => !o)}
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
@@ -296,7 +315,7 @@ export function ChatWidget() {
           aria-expanded={open}
           aria-controls="chat-panel"
           aria-label={open ? "Close chat" : "Chat with Vishnu's assistant"}
-          className="group relative size-[88px] rounded-full outline-none transition-transform hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:size-24"
+          className="cursor-pointer group relative size-[88px] rounded-full outline-none transition-transform hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:size-24"
         >
           <span className="absolute inset-[10%] rounded-full bg-accent-soft ring-1 ring-accent/30 transition-colors group-hover:bg-accent/25" aria-hidden="true" />
           <Robot3D mood={mood} className="absolute inset-0" />
