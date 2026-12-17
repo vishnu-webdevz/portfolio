@@ -18,7 +18,7 @@ export const maxDuration = 60;
 // GOOGLE_GENERATIVE_AI_API_KEY is set. Without it, falls back to Vercel AI Gateway.
 // Set CHAT_MODEL to switch models without a code change.
 function chatModel() {
-  if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) return google(process.env.CHAT_MODEL ?? "gemini-flash-latest");
+  if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) return google(process.env.CHAT_MODEL ?? "gemini-flash-lite-latest");
   return process.env.CHAT_MODEL ?? "anthropic/claude-haiku-5.5";
 }
 const MAX_HISTORY = 20; // messages sent to the model
@@ -82,7 +82,7 @@ export async function POST(req: Request) {
     maxOutputTokens: 600,
     // Fail fast instead of waiting out a rate limit until the function times out.
     maxRetries: 1,
-    abortSignal: AbortSignal.timeout(45_000),
+    abortSignal: AbortSignal.timeout(30_000),
     onError: ({ error }) => console.error("[chat] model error:", error),
     stopWhen: isStepCount(3),
     tools: {

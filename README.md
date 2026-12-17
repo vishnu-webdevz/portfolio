@@ -40,7 +40,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 A floating chat on every page answers visitors' questions about Vishnu from the site's own content (`src/content.ts` and `content/blog/*.md`), and can pass a visitor's message on. It saves conversations and messages to Supabase.
 
 - UI: `src/components/chat-widget.tsx` (mounted in `src/app/layout.tsx`)
-- API: `src/app/api/chat/route.ts`: AI SDK + Google Gemini free tier (`gemini-flash-latest`); falls back to Vercel AI Gateway if no Gemini key is set
+- API: `src/app/api/chat/route.ts`: AI SDK + Google Gemini free tier (`gemini-flash-lite-latest`); falls back to Vercel AI Gateway if no Gemini key is set
 - What the bot knows: `src/lib/chat-knowledge.ts`
 - Database: `supabase/migrations/0001_chat.sql` (tables `chat_conversations`, `chat_messages`, `chat_leads`)
 
