@@ -9,6 +9,10 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.143",
+    "@ai-sdk/react": "^4.0.206",
+    "@supabase/supabase-js": "^2.120.1",
+    "ai": "^7.1.10",
     "gray-matter": "^4.0.3",
     "hast-util-to-string": "^3.0.1",
     "next": "16.4.6",
@@ -20,10 +24,12 @@
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
+    "server-only": "^0.0.1",
     "shiki": "^4.6.0",
     "three": "^0.181.0",
     "unified": "^11.0.5",
-    "unist-util-visit": "^5.2.0"
+    "unist-util-visit": "^5.2.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
