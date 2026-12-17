@@ -80,6 +80,10 @@ export async function POST(req: Request) {
     instructions: chatInstructions(),
     messages: await convertToModelMessages(messages),
     maxOutputTokens: 600,
+    // Fail fast instead of waiting out a rate limit until the function times out.
+    maxRetries: 1,
+    abortSignal: AbortSignal.timeout(45_000),
+    onError: ({ error }) => console.error("[chat] model error:", error),
     stopWhen: isStepCount(3),
     tools: {
       leaveMessage: {
