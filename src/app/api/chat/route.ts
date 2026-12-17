@@ -6,6 +6,7 @@ import {
   toUIMessageStream,
   type UIMessage,
 } from "ai";
+import { google } from "@ai-sdk/google";
 import { z } from "zod";
 import { chatInstructions } from "@/lib/chat-knowledge";
 import { getSupabase } from "@/lib/supabase";
@@ -13,7 +14,13 @@ import { site } from "@/content";
 
 export const maxDuration = 60;
 
-const MODEL = "anthropic/claude-haiku-5.5";
+// Free by default: Google's Gemini API free tier (no card needed) when
+// GOOGLE_GENERATIVE_AI_API_KEY is set. Without it, falls back to Vercel AI Gateway.
+// Set CHAT_MODEL to switch models without a code change.
+function chatModel() {
+  if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) return google(process.env.CHAT_MODEL ?? "gemini-flash-latest");
+  return process.env.CHAT_MODEL ?? "anthropic/claude-haiku-5.5";
+}
 const MAX_HISTORY = 20; // messages sent to the model
 const MAX_TEXT = 2000; // characters per visitor message
 const MAX_TURNS = 40; // visitor messages per conversation
@@ -69,7 +76,7 @@ export async function POST(req: Request) {
   }
 
   const result = streamText({
-    model: MODEL,
+    model: chatModel(),
     instructions: chatInstructions(),
     messages: await convertToModelMessages(messages),
     maxOutputTokens: 600,
