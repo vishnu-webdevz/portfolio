@@ -34,3 +34,20 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Chatbot ("Ask my assistant")
+
+A floating chat on every page answers visitors' questions about Vishnu from the site's own content (`src/content.ts` and `content/blog/*.md`), and can pass a visitor's message on. It saves conversations and messages to Supabase.
+
+- UI: `src/components/chat-widget.tsx` (mounted in `src/app/layout.tsx`)
+- API: `src/app/api/chat/route.ts`: AI SDK + Vercel AI Gateway (`anthropic/claude-haiku-5.5`)
+- What the bot knows: `src/lib/chat-knowledge.ts`
+- Database: `supabase/migrations/0001_chat.sql` (tables `chat_conversations`, `chat_messages`, `chat_leads`)
+
+Setup:
+1. Add Supabase to the Vercel project (Vercel dashboard → Storage → Supabase), or create a project at supabase.com and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (or `SUPABASE_SECRET_KEY`) in Vercel.
+2. Run `supabase/migrations/0001_chat.sql` in the Supabase SQL editor.
+3. AI Gateway needs no key on Vercel (it uses the project's OIDC token), but the team must have a card on file: Vercel dashboard → AI Gateway.
+4. Locally: `vercel env pull` then `npm run dev`.
+
+Read what visitors asked in Supabase → Table Editor → `chat_messages`; messages left for you are in `chat_leads`. If Supabase isn't configured, the chat still works but nothing is saved.
