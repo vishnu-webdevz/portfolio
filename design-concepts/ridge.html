@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>The climb</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@400..900&family=Hanken+Grotesk:wght@400..800&display=swap">
+<style>
+:root{--sky:#ffc9a3;--low:#ffe3bd;--sun:#fff6dc;--r1:#f29a86;--r2:#c96d7c;--r3:#874d74;--r4:#4b3a63;--r5:#1f2a4a;--ink:#1f2a4a;--page:#ffe9cf;--pt:#1f2a4a;--mark:#ffb54a}
+:root[data-t=night]{--sky:#0d1738;--low:#263a6e;--sun:#fdf3cf;--r1:#33508a;--r2:#294277;--r3:#203462;--r4:#17284f;--r5:#0a1430;--ink:#fff;--page:#142250;--pt:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--pt);font:17px/1.55 "Hanken Grotesk",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:.22em}a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.w{max-width:1320px;margin:0 auto;padding-inline:clamp(18px,4vw,56px)}
+.hero{position:relative;height:clamp(680px,60vw,860px);background:linear-gradient(var(--sky),var(--low) 72%);color:var(--ink);overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%}
+#view path,#view circle,.hero,body{transition:fill .7s,background-color .7s}
+.hero .w{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:18px}.top b{font-size:19px;white-space:nowrap}
+nav{display:flex;gap:clamp(12px,2.2vw,30px);align-items:center}nav a{text-decoration:none;font-weight:600;padding-block:10px}nav a:hover{text-decoration:underline}
+#t{font:600 16px/1 "Hanken Grotesk",Arial,sans-serif;height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--ink);color:var(--sky);cursor:pointer;white-space:nowrap}
+h1,h2{font-family:Rokkitt,Georgia,serif;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(50px,7.4vw,112px);line-height:.84;max-width:9.4em;margin-top:clamp(18px,2.6vw,36px)}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.45;max-width:30em;margin-top:20px;font-weight:500}
+h2{font-size:clamp(38px,5vw,72px);line-height:.92}
+h3{font-size:20px;font-weight:700;line-height:1.25}
+.climb{background:var(--r5);color:#fff;padding-block:8px clamp(56px,7vw,96px)}
+.climb ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.climb li{padding-inline:clamp(10px,1.4vw,22px)}.climb p{font-size:16px;margin-top:8px}.climb b{display:block;font-weight:500;font-size:16px;color:var(--mark)}
+.climb li:last-child{background:var(--mark);color:#1f2a4a;border-radius:16px;padding-block:18px;margin-top:-18px}.climb li:last-child b{color:inherit}
+section{padding-block:clamp(56px,7.5vw,108px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px clamp(36px,6vw,90px)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 44px}.g p{margin-top:3px}
+.rose{background:var(--r3);color:#fff}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 60px;margin-top:40px}
+.posts a{text-decoration:none}.posts h3{font:700 clamp(25px,2.7vw,38px)/1 Rokkitt,Georgia,serif;margin-bottom:10px;text-wrap:balance}.posts a:hover h3{text-decoration:underline;text-decoration-thickness:3px}.posts span{font-size:15px;display:block;margin-top:8px}
+.end{background:var(--r5);color:#fff}.mail{display:inline-block;font:800 clamp(25px,6vw,88px)/1 Rokkitt,Georgia,serif;letter-spacing:-.025em;color:var(--mark);margin:26px 0}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:14px}.links a{padding-block:10px}
+@media(max-width:820px){.climb ol{grid-template-columns:minmax(0,1fr);gap:26px}.climb li{padding-inline:0}.climb li:last-child{margin:0;padding:18px}.split,.posts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.g{grid-template-columns:minmax(0,1fr)}nav a{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#view *,.hero,body{transition:none!important}}
+</style></head><body>
+<header class="hero"><svg id="view" aria-hidden="true"></svg><div class="w"><div class="top"><b>Vishnu Vardhan</b><nav aria-label="Primary"><a href="#ai">Process</a><a href="#blog">Blog</a><a href="#contact">Contact</a><button id="t">Switch to night</button></nav></div>
+<h1>Seven years, and still climbing</h1><p class="lead">I’m a senior web developer at SaaS Labs in Bengaluru, building fast, accessible sites with Next.js and WordPress. Away from the desk, I trek.</p></div></header>
+<main>
+<div class="climb"><div class="w"><ol></ol></div></div>
+<section id="ai"><div class="w split"><div><h2>AI carries the heavy bags</h2><p style="margin-top:18px">I use it across the whole build, from the first page to review, release and project tracking.</p></div><div class="g" id="ail"></div></div></section>
+<section class="rose"><div class="w split"><h2>What’s in the pack</h2><div class="g" id="sk"></div></div></section>
+<section id="blog"><div class="w"><h2>Field notes</h2><div class="posts"></div></div></section>
+<section class="end" id="contact"><div class="w"><h2>Have a project, a role or a question?</h2><a class="mail" id="m"></a><p>I usually reply within a couple of days.</p><div class="links"><a id="r">Download résumé</a><a id="l">LinkedIn</a><a id="g">GitHub</a></div></div></section>
+</main>
+<script src="content.js"></script><script>{
+fill('.climb ol',D.jobs,j=>`<li><b>${j.when}</b><h3>${j.role}, ${j.co}</h3><p>${j.text}</p></li>`);
+const it=a=>`<div><h3>${a[0]}</h3><p>${a[1]}</p></div>`;fill('#ail',D.ai,it);fill('#sk',D.skills,it);
+fill('.posts',D.posts,p=>`<a href="${post(p)}" target="_blank" rel="noreferrer"><h3>${p.t}</h3><p>${p.x}</p><span>${p.d}, ${p.r}</span></a>`);
+$('#m').textContent=D.email;$('#m').href='mailto:'+D.email;$('#r').href=D.resume;$('#l').href=D.linkedin;$('#g').href=D.github;
+document.querySelectorAll('.links a').forEach(a=>{a.target='_blank';a.rel='noreferrer'});
+const T=$('#t'),set=n=>{document.documentElement.dataset.t=n?'night':'day';T.textContent=n?'Switch to dawn':'Switch to night'};T.addEventListener('click',()=>set(document.documentElement.dataset.t!=='night'));
+// ridges: midpoint displacement between hand-placed peaks, so the shapes stay jagged but composed
+const V=$('#view'),draw=()=>{const W=V.clientWidth,H=V.clientHeight,m=W<820;let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;V.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const rough=(p,d)=>{for(let n=0;n<5;n++){const o=[];for(let i=0;i<p.length-1;i++){const[a,b]=[p[i],p[i+1]];o.push(a,[(a[0]+b[0])/2+(R()-.5)*(b[0]-a[0])*.2,(a[1]+b[1])/2+(R()-.5)*d])}o.push(p[p.length-1]);p=o;d*=.5}return p};
+const path=(p,c)=>`<path fill="var(${c})" d="M${p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}L${W+5} ${H+5}L-5 ${H+5}Z"/>`;
+const P=a=>a.map(q=>[q[0]*W,q[1]*H]);const o=[];
+const sx=W*(m?.76:.79),sy=H*(m?.565:.3);o.push(`<circle cx="${sx}" cy="${sy}" r="${m?56:H*.135}" fill="var(--sun)"/>`);
+const y=m?.07:0;
+o.push(path(rough(P([[-.01,.7],[.14,.6+y],[.3,.66],[.5,.52+y],[.62,.57+y],[.78,.4+y*2],[.9,.5+y],[1.01,.44+y]]),H*.05),'--r1'));
+o.push(path(rough(P([[-.01,.74],[.2,.68],[.38,.72],[.56,.61+y/2],[.7,.63+y/2],[.92,.47+y],[1.01,.54+y]]),H*.045),'--r2'));
+o.push(path(rough(P([[-.01,.8],[.12,.76],[.34,.79],[.5,.71],[.74,.68],[.86,.6+y/2],[1.01,.62+y/2]]),H*.035),'--r3'));
+o.push(path(rough(P([[-.01,.87],[.25,.84],[.45,.83],[.66,.765],[.84,.73],[1.01,.68]]),H*.025),'--r4'));
+// front ridge passes exactly through the five role markers, above their columns
+const w=$('.climb ol'),r=w.getBoundingClientRect(),x=i=>r.left+(i+.5)*r.width/5,lv=[.955,.925,.89,.845,.79],k=D.jobs.map((j,i)=>[x(i),lv[i]*H]);
+const pts=[[-5,H*.975],...k,[W+5,H*.765]];let line=[];for(let i=0;i<pts.length-1;i++){const seg=rough([pts[i],[(pts[i][0]*.45+pts[i+1][0]*.55),Math.max(pts[i][1],pts[i+1][1])+H*.006],pts[i+1]],H*.012);line.push(...seg)}
+o.push(path(line,'--r5'));
+k.forEach((q,i)=>{const[a,b]=q,h=m?34:46,c=i===4;o.push(`<path d="M${a} ${b+3}V${b-h}" stroke="${'#fff'}" stroke-width="3" fill="none"/><path d="M${a} ${b-h}l${m?20:28} ${m?7:9}l-${m?20:28} ${m?7:9}Z" fill="${c?'#ffb54a':'#fff'}" style="fill:${c?'#ffb54a':'#fff'}"/><text x="${a}" y="${b-h-8}" text-anchor="middle" fill="#fff" font-family="Rokkitt,Georgia,serif" font-weight="800" font-size="${m?19:28}">${D.jobs[i].y}</text>`)});
+V.innerHTML=o.join('')};
+draw();document.fonts.ready.then(draw);let W=innerWidth;addEventListener('resize',()=>{if(W!==innerWidth){W=innerWidth;draw()}});
+}</script></body></html>
