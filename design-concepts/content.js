@@ -31,6 +31,7 @@ const D = {
     { t: 'Monorepo for Marketing Sites: Is It Worth It?', s: 'monorepo-for-marketing-sites', d: '17 Dec 2026', r: '8 min', x: 'When one repository for all your company websites pays off, and when it hurts.' },
     { t: 'Migrating from Bootstrap to Tailwind CSS Without Breaking Your Site', s: 'bootstrap-to-tailwind-migration', d: '1 Dec 2026', r: '10 min', x: 'Run both side by side, map the classes, and catch regressions before your users do.' },
     { t: 'Build Pages 10x Faster with AI Without Breaking Your Brand', s: 'ai-page-building-brand-guardrails', d: '25 Nov 2026', r: '10 min', x: 'Let AI assemble pages from your own components, with guardrails that keep it on-brand.' },
+    { t: 'Stuck on the Same Old WordPress Site? Go Headless with Next.js', s: 'wordpress-to-headless-nextjs', d: '24 Nov 2026', r: '11 min', x: 'Keep WordPress as the editor, put a fast Next.js front end in front of it, and keep your SEO.' },
   ],
 };
 const post = p => `https://vishnuvardhan.net/blog/${p.s}`;

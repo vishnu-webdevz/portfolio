@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Portfolio design versions</title>
-<meta name="claude:search" content="Five interactive homepage design versions for a web developer's portfolio, shown full size with tabs to switch between them and a phone-width toggle. Each version is a complete, responsive page: an era slider, a CSS box model, a painted signboard, an interview and an illustrated mountain climb. Also called design concepts, mockups or a redesign comparison.">
+<meta name="claude:search" content="Three interactive homepage designs for a web developer's portfolio, shown full size with tabs to switch between them and a phone-width toggle. Studio is light, Graphite is dark, and Profile is a split layout with a serif. Also called design concepts, mockups or a redesign comparison.">
 <style>
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;display:flex;flex-direction:column;background:#e3e4e8;color:#111;font:16px/1.4 system-ui,sans-serif;color-scheme:light}
@@ -16,7 +16,7 @@ iframe{flex:1;border:0;width:100%;background:#fff;margin:0 auto}iframe.ph{max-wi
 <header><div class="tabs"></div><span id="why"></span><button id="ph" aria-pressed="false">Phone width</button></header>
 <iframe title="Design version"></iframe>
 <script>{
-const v=[['eras','1. Five eras','Drag through 2019 to 2026: the same HTML restyled for every stack you’ve shipped with.'],['box','2. Box model','DevTools colours as the brand. Drag the corner, then press “Inspect this page”.'],['sign','3. Signboard','Bengaluru’s painted shop boards in tabebuia season.'],['ask','4. Interview','The homepage answers what a recruiter asks. Type a question.'],['ridge','5. The climb','An illustrated trek through your five roles, with dawn and night.']];
+const v=[['studio','Studio','Light and precise. Turn page sections on and off in the hero.'],['graphite','Graphite','Dark and calm, with a page template for each role.'],['profile','Profile','Your introduction stays in place while the details scroll.']];
 const T=document.querySelector('.tabs'),F=document.querySelector('iframe'),P=document.getElementById('ph');
 T.innerHTML=v.map(a=>`<button data-v="${a[0]}">${a[1]}</button>`).join('');
 let cur;const show=()=>{const a=v.find(x=>'#'+x[0]===location.hash)||v[0];if(cur===a)return;cur=a;F.src=a[0]+'.html';document.getElementById('why').textContent=a[2];T.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===a[0]))};

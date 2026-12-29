@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Profile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..500&family=Figtree:wght@400..600&display=swap"><link rel="stylesheet" href="kit.css">
+<style>
+:root{color-scheme:light;--sans:Figtree,Arial,sans-serif;--serif:Newsreader,Georgia,serif;--bg:#fff;--text:#4a5752;--strong:#17322b;--muted:#61706a;--line:#dfe6e3;--line2:#bccac4;--plate:#eaf0ed;--sheet:#fff;--ghost:#d9e3de;--accent:#24634f;--accent-soft:#bcd8cc;--r:99px;--r2:10px}
+.grid{display:grid;grid-template-columns:minmax(0,41%) minmax(0,1fr)}
+aside{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;background:var(--plate);padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+h1{font:400 clamp(46px,5.6vw,84px)/.98 var(--serif);letter-spacing:-.035em}
+.lead{font-size:19px;line-height:1.55;max-width:25em;margin-top:24px}
+aside nav{display:grid;justify-items:start;font-size:17px}aside nav a{padding-block:7px;display:flex;align-items:center;gap:14px;color:var(--muted)}aside nav a::before{content:"";width:22px;height:1px;background:var(--line2);transition:width .2s}aside nav a:hover,aside nav a[aria-current]{color:var(--strong)}aside nav a[aria-current]::before{width:44px;background:var(--strong)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}.foot .u{padding-block:10px;color:var(--strong)}
+main{padding:0 clamp(24px,5.6vw,88px)}main>section{padding-block:clamp(56px,6.4vw,92px);border-bottom:1px solid var(--line);max-width:720px}main>section:last-child{border:0}
+h2{font:400 clamp(30px,2.9vw,40px)/1.12 var(--serif);letter-spacing:-.022em;margin-bottom:28px}
+h3{font-size:18px;line-height:1.4;font-weight:600}
+.intro{font:400 clamp(23px,2vw,28px)/1.42 var(--serif);color:var(--strong);letter-spacing:-.012em;text-wrap:pretty}.intro+p{margin-top:22px}
+.stack{display:grid;gap:32px}.job span{color:var(--muted);font-size:16px}.job p{margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.two p{margin-top:4px}
+.post{display:grid;grid-template-columns:176px minmax(0,1fr);gap:24px;align-items:center}.post h3{font:400 23px/1.22 var(--serif);letter-spacing:-.012em}.post:hover h3{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.post span{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+.mail{font:400 clamp(24px,2.9vw,40px)/1.2 var(--serif);letter-spacing:-.022em;color:var(--strong)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;min-height:0;padding:28px 24px 36px;gap:44px}aside nav{display:none}main>section{max-width:none}}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}.post{grid-template-columns:104px minmax(0,1fr);gap:16px}.post h3{font-size:20px}.post .plate{aspect-ratio:1}}
+</style></head><body><div class="grid">
+<aside><header><h1>Vishnu Vardhan</h1><p class="lead">Senior web developer at SaaS Labs in Bengaluru. I build fast, accessible websites with Next.js, headless CMS and WordPress.</p></header>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#work">Experience</a><a href="#ai">Working with AI</a><a href="#skills">Skills</a><a href="#blog">Writing</a><a href="#contact">Contact</a></nav>
+<div class="foot"><a class="btn" data-to="resume">Download résumé</a><a class="u" data-to="linkedin">LinkedIn</a><a class="u" data-to="github">GitHub</a></div></aside>
+<main>
+<section id="about"><p class="intro">I started building websites because I wanted to see an idea on screen the same day I had it. That’s still my favourite part: turning a rough plan into something people can click on.</p><p>These days I work mostly with Next.js and Tailwind, and I sweat the small stuff, like spacing, load time and keyboard navigation, as much as the features. Away from the desk I follow tech news, play badminton, swim and trek.</p></section>
+<section id="work"><h2>Experience</h2><ol class="stack" id="jobs"></ol></section>
+<section id="ai"><h2>Working with AI</h2><div class="two" id="ail"></div></section>
+<section id="skills"><h2>Skills</h2><div class="two" id="sk"></div></section>
+<section id="blog"><h2>Writing</h2><div class="stack" id="posts"></div></section>
+<section id="contact"><h2>Contact</h2><p style="margin-bottom:18px">Send a project, a role or a question. I usually reply within a couple of days.</p><a class="mail u" data-to="mail" data-show></a></section>
+</main></div>
+<script src="content.js"></script><script src="kit.js"></script><script>{
+fill('#jobs',[...D.jobs].reverse(),j=>`<li class="job"><h3>${j.role}, ${j.co}</h3><span>${j.when}</span><p>${j.text}</p></li>`);
+const it=a=>`<div><h3>${a[0]}</h3><p>${a[1]}</p></div>`;fill('#ail',D.ai,it);fill('#sk',D.skills,it);
+fill('#posts',D.posts,p=>`<a class="post" href="${post(p)}" ${ext}>${plate(p)}<div><h3>${p.t}</h3><span>${p.d}, ${p.r} read</span></div></a>`);links();
+const S=[...document.querySelectorAll('main>section')],mark=()=>{let c=S[0];for(const s of S)if(s.getBoundingClientRect().top<innerHeight*.4)c=s;if(scrollY+innerHeight>document.documentElement.scrollHeight-4)c=S[S.length-1];document.querySelectorAll('aside nav a').forEach(a=>a.hash==='#'+c.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
+}</script></body></html>

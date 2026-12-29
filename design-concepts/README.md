@@ -1,15 +1,13 @@
 # Homepage design versions
 
-Five standalone homepage designs using the real copy from `src/content.ts`. They are not part of the Next.js site and are not deployed with it.
+Three standalone homepage designs using the copy from `src/content.ts`. They are not part of the Next.js site.
 
 Run `npx serve design-concepts` from the repo root, or open `index.html` in a browser. Fonts load from Google Fonts, so stay online.
 
 | File | Version |
 | --- | --- |
-| `eras.html` | 1. Five eras: one page restyled for each stack from 2019 to 2026 |
-| `box.html` | 2. Box model: DevTools colours, live measurements |
-| `sign.html` | 3. Signboard: Bengaluru shop lettering, Kannada and Latin |
-| `ask.html` | 4. Interview: the page answers a recruiter's questions |
-| `ridge.html` | 5. The climb: illustrated ridgeline, dawn and night |
+| `studio.html` | Studio: white, Instrument Sans, one blue |
+| `graphite.html` | Graphite: dark, Geist, soft periwinkle |
+| `profile.html` | Profile: split layout, Newsreader and Figtree, deep green |
 
-`content.js` holds the shared copy.
+`content.js` holds the copy, `kit.css` and `kit.js` the shared styles and article drawings. Each page sets its own colour, type and radius tokens in `:root`.
