@@ -3,7 +3,6 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Robot3D, RobotFace, type RobotMood } from "./robot-3d";
 
 /* Floating "Ask about Vishnu" chat. Talks to /api/chat, which answers from the
    site's own content and saves the conversation to Supabase. */
@@ -60,13 +59,13 @@ function MessageBody({ message }: { message: UIMessage }) {
           const done = part.state === "output-available" && (part.output as { saved?: boolean })?.saved;
           if (part.state === "output-available" || part.state === "output-error") {
             return (
-              <span key={i} className="my-1 block rounded-md bg-accent-soft px-2.5 py-1.5 font-mono text-[11px] text-fg">
+              <span key={i} className="my-1 block rounded-md bg-accent-soft px-2.5 py-1.5 text-xs text-fg">
                 {done ? "✓ Message sent to Vishnu" : "Couldn't send the message"}
               </span>
             );
           }
           return (
-            <span key={i} className="my-1 block font-mono text-[11px] text-muted">
+            <span key={i} className="my-1 block text-xs text-muted">
               Sending message…
             </span>
           );
@@ -101,21 +100,6 @@ export function ChatWidget() {
   const { messages, sendMessage, status, error, stop } = useChat({ id: id || undefined, transport });
   const busy = status === "submitted" || status === "streaming";
 
-  // The robot waves for a moment when the chat opens or the button is hovered.
-  const [hover, setHover] = useState(false);
-  const [greeting, setGreeting] = useState(false);
-  useEffect(() => {
-    if (!open) return;
-    const start = setTimeout(() => setGreeting(true), 0);
-    const end = setTimeout(() => setGreeting(false), 1800);
-    return () => {
-      clearTimeout(start);
-      clearTimeout(end);
-    };
-  }, [open]);
-  const mood: RobotMood =
-    status === "submitted" ? "thinking" : status === "streaming" ? "talking" : hover || greeting ? "wave" : "idle";
-
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, status]);
@@ -131,7 +115,7 @@ export function ChatWidget() {
     return () => {
       clearTimeout(focusTimer);
       window.removeEventListener("keydown", onKey);
-      // Don't leave focus inside the hidden panel: hand it back to the robot.
+      // Don't leave focus inside the hidden panel: hand it back to the button.
       if (panel?.contains(document.activeElement)) launcher?.focus({ preventScroll: true });
     };
   }, [open]);
@@ -154,7 +138,7 @@ export function ChatWidget() {
 
   return (
     <div className="fixed bottom-4 right-4 z-50 sm:bottom-6 sm:right-6">
-      {/* Stays mounted so it can animate: slides up from the robot when opening,
+      {/* Stays mounted so it can animate: slides up from the button when opening,
           back down when closing. "invisible" also hides it from keyboard and
           screen readers while closed. */}
       <section
@@ -170,12 +154,11 @@ export function ChatWidget() {
         >
           <header className="flex items-center justify-between gap-3 border-b border-line bg-bg-alt px-4 py-3">
             <div className="flex items-center gap-2.5">
-              <RobotFace className="size-8 shrink-0" />
               <div>
-                <p className="text-sm font-semibold leading-tight">Ask about Vishnu</p>
-                <p className="flex items-center gap-1.5 font-mono text-[11px] text-muted">
+                <p className="text-sm font-semibold leading-tight text-fg">Ask about Vishnu</p>
+                <p className="flex items-center gap-1.5 text-xs text-muted">
                   <span className={`size-1.5 rounded-full ${busy ? "animate-pulse bg-accent" : "bg-emerald-500"}`} aria-hidden="true" />
-                  {status === "submitted" ? "Thinking…" : status === "streaming" ? "Typing…" : "Online · answers from this site"}
+                  {status === "submitted" ? "Thinking…" : status === "streaming" ? "Typing…" : "Answers from this site"}
                 </p>
               </div>
             </div>
@@ -214,10 +197,9 @@ export function ChatWidget() {
 
             {messages.map((m) => (
               <div key={m.id} className={m.role === "user" ? "flex justify-end" : "flex items-end justify-start gap-2"}>
-                {m.role !== "user" && <RobotFace className="size-6 shrink-0" />}
                 <p
                   className={`max-w-[85%] whitespace-pre-wrap break-words rounded-lg px-3 py-2 ${
-                    m.role === "user" ? "bg-accent text-accent-ink" : "bg-bg-alt text-fg ring-1 ring-line"
+                    m.role === "user" ? "bg-accent text-accent-ink" : "bg-bg-alt text-fg"
                   }`}
                 >
                   <MessageBody message={m} />
@@ -227,7 +209,6 @@ export function ChatWidget() {
 
             {status === "submitted" && (
               <div className="flex items-end justify-start gap-2" aria-label="Assistant is thinking">
-                <RobotFace className="size-6 shrink-0" />
                 <span className="flex gap-1 rounded-lg bg-bg-alt px-3 py-3 ring-1 ring-line">
                   {[0, 150, 300].map((d) => (
                     <span key={d} className="size-1.5 animate-bounce rounded-full bg-muted" style={{ animationDelay: `${d}ms` }} />
@@ -289,45 +270,20 @@ export function ChatWidget() {
           </form>
         </section>
 
-      <div className="flex items-end gap-1">
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          onMouseEnter={() => setHover(true)}
-          onMouseLeave={() => setHover(false)}
-          tabIndex={-1}
-          aria-hidden="true"
-          className={`cursor-pointer relative mb-9 hidden origin-bottom-right rounded-2xl rounded-br-sm border border-line-strong bg-surface px-3.5 py-2 text-left text-sm text-fg shadow-[var(--shadow)] transition-[opacity,translate,scale,visibility] duration-300 motion-reduce:transition-none sm:block ${
-            open ? "pointer-events-none invisible translate-x-3 scale-90 opacity-0" : "visible hover:-translate-y-0.5 opacity-100"
-          }`}
-        >
-          <span className="block font-semibold leading-tight">Hi! I&apos;m Vishnu&apos;s assistant</span>
-          <span className="block text-xs text-muted">Ask me about his work →</span>
-        </button>
-        <button
-          type="button"
-          ref={launcherRef}
-          onClick={() => setOpen((o) => !o)}
-          onMouseEnter={() => setHover(true)}
-          onMouseLeave={() => setHover(false)}
-          onFocus={() => setHover(true)}
-          onBlur={() => setHover(false)}
-          aria-expanded={open}
-          aria-controls="chat-panel"
-          aria-label={open ? "Close chat" : "Chat with Vishnu's assistant"}
-          className="cursor-pointer group relative size-[88px] rounded-full outline-none transition-transform hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:size-24"
-        >
-          <span className="absolute inset-[10%] rounded-full bg-accent-soft ring-1 ring-accent/30 transition-colors group-hover:bg-accent/25" aria-hidden="true" />
-          <Robot3D mood={mood} className="absolute inset-0" />
-          {open && (
-            <span className="absolute right-1 top-1 grid size-6 place-items-center rounded-full bg-inverse text-inverse-fg shadow" aria-hidden="true">
-              <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M4 4l8 8M12 4l-8 8" strokeLinecap="round" />
-              </svg>
-            </span>
-          )}
-        </button>
-      </div>
+      <button
+        type="button"
+        ref={launcherRef}
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls="chat-panel"
+        aria-label={open ? "Close chat" : "Ask about my work"}
+        className="btn ml-auto cursor-pointer gap-2.5 rounded-full shadow-[var(--shadow)] max-sm:size-[52px] max-sm:justify-center max-sm:p-0"
+      >
+        <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {open ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h9A2.5 2.5 0 0 1 17 5.5v6a2.5 2.5 0 0 1-2.5 2.5H9l-4 3v-3.05A2.5 2.5 0 0 1 3 11.5z" />}
+        </svg>
+        <span className="max-sm:hidden">{open ? "Close" : "Ask about my work"}</span>
+      </button>
     </div>
   );
 }

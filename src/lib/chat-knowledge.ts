@@ -60,7 +60,7 @@ export function chatInstructions(): string {
 
   const toolbox = skills.map((g) => `- ${g.group}: ${g.items.join(", ")}`).join("\n");
   const ai = aiWorkflow.map((a) => `- ${a.tool}: ${a.what}`).join("\n");
-  const aboutText = [...about.paragraphs, `Outside work: ${about.outside.join("; ")}`].join("\n");
+  const aboutText = [...about.paragraphs, about.outside].join("\n");
 
   cached = `You are the assistant on ${site.url}, the portfolio of ${site.fullName}, a web developer in Bengaluru.
 You answer visitors' questions about Vishnu: his experience, skills, how he works, his blog posts, and how to hire or contact him.
@@ -90,7 +90,7 @@ ${ai}
 ${aboutText}
 
 ## Site pages
-- Home: ${site.url}/ (sections: Journey, Toolbox, About, Blog, Contact)
+- Home: ${site.url}/ (sections: Experience, How I work with AI and skills, Writing, About, Contact)
 - Blog: ${site.url}/blog (RSS: ${site.url}/blog/rss.xml)
 - Résumé: ${site.url}${site.resumeUrl}
 

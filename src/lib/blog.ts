@@ -96,7 +96,7 @@ export async function getPost(slug: string): Promise<Post | null> {
     .use(remarkRehype)
     .use(rehypeSlug)
     .use(rehypePrettyCode, {
-      theme: { light: "github-light", dark: "github-dark-dimmed" },
+      theme: { light: "github-light-high-contrast", dark: "github-dark-high-contrast" },
       keepBackground: false,
       defaultLang: "plaintext",
     })

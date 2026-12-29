@@ -1,62 +1,46 @@
 @import "tailwindcss";
 
 /* ---------- Design tokens ----------
-   Two themes share one set of semantic tokens: "gold" (light: white + yellow) is
-   the default and "midnight" is the dark theme, picked from the header switcher.
-   The header sky follows them: day with the sun in light, night with the moon in dark. */
-:root,
-[data-theme="gold"] {
+   One set of names, two themes. "light" is the default; the header button
+   switches to "dark". Nothing outside this block should use a raw colour. */
+:root {
   --bg: #ffffff;
-  --bg-alt: #faf8f3;
-  --surface: #ffffff;
-  --fg: #111113;
-  --muted: #5e5e66;
-  --line: #e9e6dd;
-  --line-strong: #d6d2c6;
-  --accent: #f5b800;
-  --accent-soft: #fff5d1;
-  --accent-ink: #111113;
-  --accent-text: #8f6400;
-  --inverse: #111113;
-  --inverse-fg: #f4f3ee;
-  --inverse-muted: #a3a29b;
-  --inverse-line: #2a2a2e;
-  --road: #1e1e22;
-  --road-edge: #111113;
-  --ledge: #1a1a1d;
-  --ledge-top: #f5b800;
-  --shadow: 0 1px 2px rgb(17 17 19 / 0.04), 0 8px 24px -12px rgb(17 17 19 / 0.12);
-  --grid: rgb(17 17 19 / 0.045);
+  --bg-alt: #f7f8fa; /* tinted sections */
+  --surface: #ffffff; /* panels that float above a plate */
+  --plate: #f1f3f6; /* backdrop for drawings */
+  --ghost: #e3e7ec; /* placeholder shapes inside drawings */
+  --fg: #14181f; /* headings, buttons */
+  --body: #4d5561;
+  --muted: #646c78;
+  --line: #e7e9ed;
+  --line-strong: #cbd0d8;
+  --accent: #2f5bd7;
+  --accent-soft: #dde5fb;
+  --accent-ink: #ffffff; /* text on accent */
+  --accent-text: #2f5bd7; /* accent used as text */
+  --shadow: 0 1px 2px rgb(20 24 31 / 0.05), 0 24px 60px -28px rgb(20 24 31 / 0.22);
   color-scheme: light;
 
-  /* legacy palette, still used by the illustrations and the résumé page */
-  --yellow: #ffc20e;
+  /* the printable résumé page has its own palette */
   --ink: #16120f;
-  --cream: #f4f1ea;
   --oxblood: #8b1a0e;
 }
-[data-theme="midnight"] {
-  --bg: #0c0d10;
-  --bg-alt: #111217;
-  --surface: #15171c;
-  --fg: #ecebe6;
-  --muted: #9b9ba4;
-  --line: #24262d;
-  --line-strong: #33363f;
-  --accent: #f5b800;
-  --accent-soft: rgb(245 184 0 / 0.1);
-  --accent-ink: #111113;
-  --accent-text: #f6c445;
-  --inverse: #07080a;
-  --inverse-fg: #ecebe6;
-  --inverse-muted: #8e8e96;
-  --inverse-line: #1f2127;
-  --road: #22252c;
-  --road-edge: #07080a;
-  --ledge: #07080a;
-  --ledge-top: #f5b800;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
-  --grid: rgb(255 255 255 / 0.035);
+[data-theme="dark"] {
+  --bg: #14171d;
+  --bg-alt: #191d24;
+  --surface: #262c36;
+  --plate: #1d2129;
+  --ghost: #3b434f;
+  --fg: #f3f5f8;
+  --body: #b6bdc8;
+  --muted: #98a0ac;
+  --line: #353c47;
+  --line-strong: #4b5462;
+  --accent: #8aa9f7;
+  --accent-soft: #2b3b66;
+  --accent-ink: #14171d;
+  --accent-text: #a3bbf9;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 24px 60px -28px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
 
@@ -64,7 +48,10 @@
   --color-bg: var(--bg);
   --color-bg-alt: var(--bg-alt);
   --color-surface: var(--surface);
+  --color-plate: var(--plate);
+  --color-ghost: var(--ghost);
   --color-fg: var(--fg);
+  --color-body: var(--body);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
@@ -72,34 +59,26 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
   --color-accent-text: var(--accent-text);
-  --color-inverse: var(--inverse);
-  --color-inverse-fg: var(--inverse-fg);
-  --color-inverse-muted: var(--inverse-muted);
-  --color-inverse-line: var(--inverse-line);
-
-  /* legacy names used by the résumé page */
-  --color-yellow: var(--yellow);
   --color-ink: var(--ink);
-  --color-cream: var(--cream);
   --color-oxblood: var(--oxblood);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1rem;
+  scroll-padding-top: 2rem;
 }
 
 body {
   background: var(--bg);
-  color: var(--fg);
+  color: var(--body);
   font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  transition: background-color 250ms, color 250ms;
 }
 
 ::selection {
@@ -107,508 +86,102 @@ body {
   color: var(--accent-ink);
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-
-/* Fine engineering grid behind the hero */
-.grid-bg {
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: -1px -1px;
-}
-.grid-fade {
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
-}
-
-/* Faint contour lines for the Journey section */
-.topo {
-  background-color: var(--bg-alt);
-}
-.topo::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.55;
-  background-color: var(--line);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M0 18c40 -10 80 -10 120 0s80 10 120 0'/%3E%3Cpath d='M0 62c40 -14 80 -14 120 0s80 14 120 0'/%3E%3Cpath d='M0 104c40 -9 80 -9 120 0s80 9 120 0'/%3E%3Cpath d='M0 150c40 -13 80 -13 120 0s80 13 120 0'/%3E%3Cpath d='M0 196c40 -11 80 -11 120 0s80 11 120 0'/%3E%3Cpath d='M0 232c40 -8 80 -8 120 0s80 8 120 0'/%3E%3Cpath d='M150 88c22 -10 52 -2 54 18s-26 30 -48 24 -34 -32 -6 -42z'/%3E%3Cpath d='M160 96c14 -6 34 -1 35 11s-17 19 -31 15 -22 -20 -4 -26z'/%3E%3Cpath d='M40 160c18 -8 44 -2 46 14s-22 24 -40 20 -28 -26 -6 -34z'/%3E%3C/svg%3E")
-    0 0 / 240px 240px repeat;
-  pointer-events: none;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
 }
 
 @layer components {
-/* Eyebrow label above section titles */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
-.eyebrow::before {
-  content: "";
-  width: 1.5rem;
-  height: 1px;
-  background: currentColor;
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 0.6rem;
-  padding: 0.8rem 1.25rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  transition:
-    transform 150ms,
-    background-color 150ms,
-    border-color 150ms,
-    box-shadow 150ms;
-}
-.btn:hover {
-  transform: translateY(-1px);
-}
-.btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 1px 0 rgb(0 0 0 / 0.08), 0 8px 20px -10px var(--accent);
-}
-.btn-primary:hover {
-  box-shadow: 0 1px 0 rgb(0 0 0 / 0.08), 0 12px 28px -10px var(--accent);
-}
-.btn-secondary {
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--fg);
-}
-.btn-secondary:hover {
-  border-color: var(--fg);
-}
-
-/* Cards */
-.card {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 1rem;
-  box-shadow: var(--shadow);
-}
-.chip {
-  display: inline-block;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 0.2rem 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-}
-
-/* ---------- Header sky: day (light theme) / night (dark theme) ---------- */
-.sky-day,
-.sky-night {
-  transition: opacity 700ms ease;
-}
-[data-theme="midnight"] .sky-day,
-:root:not([data-theme="midnight"]) .sky-night {
-  opacity: 0;
-  pointer-events: none;
-}
-.cloud {
-  animation: cloud-drift 22s ease-in-out infinite alternate;
-}
-@keyframes cloud-drift {
-  to {
-    transform: translateX(40px);
+  .wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 40px);
   }
-}
-.bird {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: bird-flap 0.9s ease-in-out infinite alternate;
-}
-@keyframes bird-flap {
-  to {
-    transform: scaleY(0.4);
+  .section {
+    padding-block: clamp(64px, 8vw, 112px);
   }
-}
-
-/* ---------- Journey: a voyage through space ---------- */
-/* The section is always deep space (it also sets data-theme="midnight" so its
-   cards and text use the dark tokens in both themes). */
-.space-panel {
-  background:
-    radial-gradient(ellipse 60% 40% at 18% 12%, rgb(43 74 122 / 0.35), transparent 70%),
-    radial-gradient(ellipse 50% 35% at 85% 70%, rgb(150 100 20 / 0.16), transparent 70%),
-    radial-gradient(ellipse 55% 30% at 30% 85%, rgb(40 90 140 / 0.18), transparent 70%),
-    linear-gradient(#060914, #0b1230 45%, #070a18);
-  color: var(--fg);
-}
-.space-panel::before,
-.space-panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 38% 72%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 66% 32%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 84% 86%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 52% 8%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 22% 54%, #ffe9a8 50%, transparent 51%),
-    radial-gradient(1px 1px at 92% 44%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 6% 90%, #fff 50%, transparent 51%);
-  background-size: 360px 360px;
-  opacity: 0.75;
-}
-.space-panel::after {
-  background-size: 560px 560px;
-  background-position: 120px 80px;
-  opacity: 0.5;
-  animation: star-twinkle 5s ease-in-out infinite alternate;
-}
-@keyframes star-twinkle {
-  to {
-    opacity: 0.15;
+  .title-xl {
+    font-size: clamp(2.25rem, 5.2vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    color: var(--fg);
+    text-wrap: balance;
   }
-}
-.flown-path {
-  filter: drop-shadow(0 0 4px rgb(245 184 0 / 0.8));
-}
-.journey-stop[data-active="1"] .journey-card {
-  border-color: var(--accent);
-  box-shadow:
-    0 0 0 1px var(--accent),
-    0 0 48px -8px rgb(245 184 0 / 0.45);
-}
-.journey-stop[data-active="1"] .stop-label {
-  border-color: rgb(245 184 0 / 0.6);
-  color: #ffd257;
-}
-.ship-2d[data-ship3d="1"] {
-  visibility: hidden;
-}
-.ship-2d[data-moving="1"] .rocket-flame-2d {
-  animation: flame-2d 0.12s linear infinite alternate;
-}
-@keyframes flame-2d {
-  to {
-    transform: scaleY(1.3);
+  .title-lg {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    color: var(--fg);
+    text-wrap: balance;
   }
-}
-
-/* ---------- 3D section sky ---------- */
-.page-sky[data-sky3d="1"] > .page-star,
-.page-sky[data-sky3d="1"] > .meteor {
-  visibility: hidden;
-}
-
-/* ---------- 3D planet blast ---------- */
-.blast[data-blast3d="1"] .blast-2d {
-  visibility: hidden;
-}
-.blast-core-text {
-  opacity: 0;
-  scale: 0.3;
-  transition:
-    opacity 300ms 250ms,
-    scale 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 250ms;
-}
-.blast[data-phase="open"] .blast-core-text {
-  opacity: 1;
-  scale: 1;
-}
-
-/* ---------- 3D header ---------- */
-/* Once the 3D header scene is on screen, hide the flat fallback pieces. */
-header[data-scene3d="1"] .scene-fallback,
-header[data-scene3d="1"] .sky-object {
-  visibility: hidden;
-}
-.hi-bubble {
-  animation: bubble-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both;
-}
-@keyframes bubble-pop {
-  from {
-    scale: 0;
-    opacity: 0;
+  .title-sm {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--fg);
   }
-  to {
-    scale: 1;
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding-inline: 20px;
+    border-radius: 10px;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: opacity 150ms;
+  }
+  .btn:hover {
+    opacity: 0.86;
+  }
+  .btn-quiet {
+    background: none;
+    color: var(--fg);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  .btn-quiet:hover {
     opacity: 1;
+    box-shadow: inset 0 0 0 1px var(--fg);
+  }
+  .link {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 150ms;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
   }
 }
 
-/* Motion */
-.float {
-  animation: float 5s ease-in-out infinite;
-}
-.float-slow {
-  animation: float 7s ease-in-out infinite reverse;
-}
-@keyframes float {
-  50% {
-    transform: translateY(-10px) rotate(-2deg);
-  }
-}
-/* Developer: wave + "Hi!" on load, blinking, coffee steam */
-.wave {
-  transform-box: view-box;
-  transform-origin: 186px 128px;
-  animation: wave 1.5s ease-in-out 0.6s 2;
-}
-@keyframes wave {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  20% {
-    transform: rotate(-20deg);
-  }
-  40% {
-    transform: rotate(12deg);
-  }
-  60% {
-    transform: rotate(-16deg);
-  }
-  80% {
-    transform: rotate(8deg);
-  }
-}
-/* feet swing from the knee, one after the other */
-.leg {
-  transform-box: view-box;
-  animation: leg-swing 2.6s ease-in-out infinite;
-}
-.leg-l {
-  transform-origin: 243px 206px;
-}
-.leg-r {
-  transform-origin: 276px 206px;
-  animation-delay: -0.45s;
-}
-@keyframes leg-swing {
-  0%,
-  100% {
-    transform: rotate(6deg);
-  }
-  50% {
-    transform: rotate(-6deg);
-  }
-}
-.breathe {
-  transform-box: view-box;
-  transform-origin: 260px 210px;
-  animation: breathe 3.8s ease-in-out infinite;
-}
-@keyframes breathe {
-  50% {
-    transform: translateY(-2px) scale(1.01);
-  }
-}
-.head-tilt {
-  transform-box: view-box;
-  transform-origin: 260px 122px;
-  animation: head-tilt 8s ease-in-out 3s infinite;
-}
-@keyframes head-tilt {
-  0%,
-  55%,
-  100% {
-    transform: rotate(0);
-  }
-  65%,
-  75% {
-    transform: rotate(-6deg);
-  }
-  85% {
-    transform: rotate(3deg);
-  }
-}
-.hi-pop {
-  transform-box: view-box;
-  transform-origin: 322px 70px;
-  animation: hi-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;
-}
-@keyframes hi-pop {
-  from {
-    transform: scale(0);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-.blink {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 4.5s infinite 1.2s;
-}
-@keyframes blink {
-  0%,
-  93%,
-  100% {
-    transform: scaleY(1);
-  }
-  96% {
-    transform: scaleY(0.1);
-  }
-}
-.steam {
-  animation: steam 2.4s ease-out infinite;
-}
-.steam-2 {
-  animation-delay: 1.2s;
-}
-@keyframes steam {
-  from {
-    transform: translateY(4px);
-    opacity: 0;
-  }
-  30% {
-    opacity: 0.8;
-  }
-  to {
-    transform: translateY(-8px);
-    opacity: 0;
-  }
-}
-.rise {
-  opacity: 0;
-  transform: translateY(14px);
-  animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@keyframes rise {
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
+/* ---------- Article drawings (post-plate.tsx) ---------- */
+.plate-sheet { fill: var(--surface); }
+.plate-ghost { fill: var(--ghost); }
+.plate-accent { fill: var(--accent); }
+.plate-soft { fill: var(--accent-soft); }
+.plate-line { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.plate-wire { fill: none; stroke: var(--accent); stroke-width: 2; }
+.plate-text { font: 500 13px var(--font-sans); fill: var(--muted); }
+.plate-label { font: 500 13px var(--font-sans); fill: var(--fg); }
 
-/* ---------- Space backdrop ---------- */
-.twinkle {
-  animation: twinkle 3.2s ease-in-out infinite;
-}
-@keyframes twinkle {
-  50% {
-    opacity: 0.35;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
-.star-hover {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 200ms;
-}
-g:hover > .star-hover {
-  transform: scale(2.2);
-}
-.star-gone {
-  opacity: 0;
-}
-.spark {
-  animation: spark 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@keyframes spark {
-  from {
-    transform: translateX(0) scale(1.4);
-    opacity: 1;
-  }
-  to {
-    transform: translateX(44px) scale(0.3);
-    opacity: 0;
-  }
-}
-.burst-flash {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: burst-flash 500ms ease-out forwards;
-}
-@keyframes burst-flash {
-  from {
-    transform: scale(0.2);
-    opacity: 1;
-  }
-  to {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-.sun-rays {
-  animation: spin 40s linear infinite;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.sun-flare {
-  animation: sun-flare 700ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-@keyframes sun-flare {
-  40% {
-    transform: scale(1.35);
-    filter: brightness(1.3);
-  }
-}
-.drift {
-  animation: drift 9s ease-in-out infinite;
-}
-@keyframes drift {
-  50% {
-    transform: translate(10px, -6px) rotate(25deg);
-  }
-}
-.comet {
-  animation: comet 11s linear infinite 2s;
-  opacity: 0;
-}
-@keyframes comet {
-  0% {
-    transform: translate(-120px, 20px) rotate(12deg);
-    opacity: 0;
-  }
-  2% {
-    opacity: 1;
-  }
-  14% {
-    transform: translate(1500px, 330px) rotate(12deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translate(1500px, 330px) rotate(12deg);
-    opacity: 0;
-  }
-}
-.ufo-zip {
-  animation: ufo-zip 2.2s ease-in-out forwards;
-}
-@keyframes ufo-zip {
-  25% {
-    transform: translate(-30px, 8px);
-  }
-  45% {
-    transform: translate(400px, -160px) scale(0.3);
-    opacity: 0;
-  }
-  70% {
-    transform: translate(-200px, -120px) scale(0.3);
-    opacity: 0;
-  }
-  100% {
-    transform: none;
-    opacity: 1;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -633,387 +206,18 @@ g:hover > .star-hover {
   }
 }
 
-/* ---------- Hero orbit ---------- */
-.orbit-window {
-  background:
-    radial-gradient(1.5px 1.5px at 20% 30%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 70% 18%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 82% 62%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 35% 78%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 55% 42%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 12% 58%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 88% 40%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 45% 12%, #fff 50%, transparent 51%),
-    radial-gradient(circle at 50% 50%, #1d2c52 0%, #0f1a3a 55%, #060a1c 100%);
-}
-.planet-glow {
-  animation: glow 4s ease-in-out infinite;
-}
-@keyframes glow {
-  50% {
-    opacity: 0.5;
-    transform: scale(1.15);
-  }
-}
-/* ---------- Hero planet blast ---------- */
-.blast-meteor {
-  width: 120px;
-  height: 44px;
-  margin-left: -100px;
-  margin-top: -22px;
-  transform-origin: 100px 22px;
-  opacity: 0;
-}
-.blast[data-phase="incoming"] .blast-meteor {
-  animation: blast-meteor 1.05s cubic-bezier(0.55, 0, 1, 0.45) forwards;
-}
-@keyframes blast-meteor {
-  from {
-    transform: translate(-300px, -300px) rotate(45deg);
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  to {
-    transform: translate(-71px, -71px) rotate(45deg);
-    opacity: 1;
-  }
-}
-.blast-flash,
-.blast-debris,
-.blast-shock {
-  opacity: 0;
-}
-.blast[data-phase="impact"] .blast-flash,
-.blast[data-phase="open"] .blast-flash {
-  animation: blast-flash 650ms ease-out forwards;
-}
-@keyframes blast-flash {
-  from {
-    transform: scale(0.2);
-    opacity: 1;
-  }
-  to {
-    transform: scale(5);
-    opacity: 0;
-  }
-}
-.blast[data-phase="impact"] .blast-debris,
-.blast[data-phase="open"] .blast-debris {
-  animation: blast-debris 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@keyframes blast-debris {
-  from {
-    transform: rotate(var(--a)) translateX(0) scale(1.4);
-    opacity: 1;
-  }
-  to {
-    transform: rotate(var(--a)) translateX(var(--d)) scale(0.3);
-    opacity: 0;
-  }
-}
-.blast[data-phase="impact"] .blast-shock,
-.blast[data-phase="open"] .blast-shock {
-  animation: blast-shock 900ms ease-out forwards;
-}
-@keyframes blast-shock {
-  from {
-    scale: 0.9;
-    opacity: 0.9;
-  }
-  to {
-    scale: 1.9;
-    opacity: 0;
-  }
-}
-.blast[data-phase="impact"] .blast-planet {
-  animation: blast-shake 320ms linear;
-}
-@keyframes blast-shake {
-  25% {
-    margin-left: 6px;
-    margin-top: 4px;
-  }
-  50% {
-    margin-left: -5px;
-    margin-top: -3px;
-  }
-  75% {
-    margin-left: 3px;
-  }
-}
-.blast-half {
-  transition:
-    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 1.2s ease-in;
-}
-.blast[data-phase="open"] .blast-half-l {
-  transform: translate(-120px, 40px) rotate(-35deg) scale(0.7);
-  opacity: 0;
-}
-.blast[data-phase="open"] .blast-half-r {
-  transform: translate(120px, -30px) rotate(30deg) scale(0.7);
-  opacity: 0;
-}
-.blast-core {
-  scale: 0.2;
-  opacity: 0;
-  transition:
-    scale 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 150ms,
-    opacity 300ms 150ms;
-}
-.blast[data-phase="open"] .blast-core {
-  scale: 1;
-  opacity: 1;
-}
-.blast-item {
-  transform: translate(0, 0) scale(0.2);
-  opacity: 0;
-  transition:
-    transform 800ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(250ms + var(--i) * 90ms),
-    opacity 300ms calc(250ms + var(--i) * 90ms);
-}
-.blast[data-phase="open"] .blast-item {
-  transform: translate(var(--x), var(--y)) scale(1);
-  opacity: 1;
-}
-.blast[data-phase="open"] .blast-badge {
-  animation: badge-float 4s ease-in-out infinite;
-  animation-delay: calc(1.2s + var(--i) * 0.4s);
-}
-@keyframes badge-float {
-  50% {
-    margin-top: -6px;
-  }
-}
-.blast-badge {
-  transition:
-    scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 200ms;
-}
-.blast-badge:hover {
-  border-color: var(--accent);
-  scale: 1.06;
-}
-
-/* ---------- Journey rider (motorbike) ---------- */
-.walker[data-facing="left"] .walker-inner svg {
-  transform: scaleX(-1);
-}
-/* Once the 3D bike is on screen, hide the flat fallback. */
-.walker[data-bike3d="1"] .walker-inner {
-  visibility: hidden;
-}
-.wheel {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.walker[data-walking="1"] .wheel {
-  animation: wheel-spin 0.35s linear infinite;
-}
-@keyframes wheel-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.walker[data-walking="1"] .bike-body {
-  animation: bike-rumble 0.12s linear infinite alternate;
-}
-@keyframes bike-rumble {
-  to {
-    transform: translateY(-0.8px);
-  }
-}
-.puff {
-  fill: #9a9ea8;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.walker[data-walking="1"] .puff {
-  animation: puff 0.7s ease-out infinite;
-}
-@keyframes puff {
-  from {
-    transform: translate(0, 0) scale(0.5);
-    opacity: 0.95;
-  }
-  60% {
-    opacity: 0.6;
-  }
-  to {
-    transform: translate(-34px, -14px) scale(2.3);
-    opacity: 0;
-  }
-}
-[data-theme="midnight"] .puff {
-  fill: #dfe2e8;
-}
-.headlight-beam {
-  opacity: 0.18;
-}
-[data-theme="midnight"] .headlight-beam {
-  opacity: 0.45;
-}
-
-
-/* ---------- Planet hovers ---------- */
-.planet-hover {
-  cursor: pointer;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition:
-    transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    filter 300ms;
-}
-.planet-hover:hover {
-  filter: brightness(1.15) drop-shadow(0 0 6px rgba(255, 226, 150, 0.7));
-}
-.moon-hover:hover {
-  transform: scale(1.2) rotate(-30deg);
-}
-.blue-hover:hover {
-  transform: scale(1.5) rotate(25deg);
-}
-.red-hover:hover {
-  transform: scale(1.6) rotate(200deg);
-}
-.ringed-hover:hover {
-  transform: scale(1.12) rotate(16deg);
-}
-.sun-glow {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 600ms ease;
-}
-.sun-group:hover .sun-glow {
-  transform: scale(1.35);
-}
-.ufo-hover {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.ufo-hover:hover {
-  transform: rotate(-12deg) translateY(-4px);
-}
-.ufo-beam {
-  opacity: 0.18;
-  transition: opacity 300ms;
-}
-.ufo-hover:hover .ufo-beam {
-  opacity: 0.5;
-}
-
-/* ---------- Page-wide stars & meteoroids ---------- */
-.page-star {
-  opacity: 0.85;
-  animation: page-star 6s ease-in-out infinite;
-}
-@keyframes page-star {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0) scale(1);
-    opacity: 0.85;
-  }
-  50% {
-    transform: translateY(-8px) rotate(45deg) scale(0.85);
-    opacity: 0.45;
-  }
-}
-.meteor {
-  opacity: 0;
-  animation-name: meteor;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-@keyframes meteor {
-  0% {
-    transform: translate(-140px, var(--y)) rotate(14deg) scale(var(--s));
-    opacity: 0;
-  }
-  3% {
-    opacity: 0.9;
-  }
-  45% {
-    opacity: 0.9;
-  }
-  50% {
-    transform: translate(calc(100cqw + 40px), calc(var(--y) + 25cqw)) rotate(14deg) scale(var(--s));
-    opacity: 0;
-  }
-  100% {
-    transform: translate(calc(100cqw + 40px), calc(var(--y) + 25cqw)) rotate(14deg) scale(var(--s));
-    opacity: 0;
-  }
-}
-.meteor-spin {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: spin 6s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .space-panel::after,
-  .ship-2d .rocket-flame-2d,
-  .walker .wheel,
-  .walker .puff,
-  .walker .bike-body {
-    animation: none !important;
-  }
-  .planet-glow,
-  .blast-badge,
-  .page-star,
-  .meteor,
-  .meteor-spin,
-  .twinkle,
-  .sun-rays,
-  .drift,
-  .comet {
-    animation: none;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
-  .float,
-  .float-slow,
-  .wave,
-  .leg,
-  .breathe,
-  .head-tilt,
-  .hi-pop,
-  .blink,
-  .steam {
-    animation: none;
-  }
-  .rise {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-  }
-}
-
 /* ---------- Blog article body ---------- */
 .post-body {
   font-size: 1.075rem;
   line-height: 1.8;
-  color: var(--fg);
+  overflow-wrap: anywhere;
+  color: var(--body);
 }
 .post-body > * + * {
   margin-top: 1.35rem;
 }
-.post-body p,
-.post-body li {
-  color: color-mix(in oklab, var(--fg) 82%, var(--muted));
-}
 .post-body h2 {
+  color: var(--fg);
   margin-top: 3.5rem;
   padding-top: 1.75rem;
   border-top: 1px solid var(--line);
@@ -1024,6 +228,7 @@ g:hover > .star-hover {
   scroll-margin-top: 1.5rem;
 }
 .post-body h3 {
+  color: var(--fg);
   margin-top: 2.5rem;
   font-size: 1.3rem;
   line-height: 1.3;
@@ -1151,8 +356,6 @@ g:hover > .star-hover {
   margin: -0.35rem 1.25rem 0.6rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 .post-body pre[data-language="plaintext"]::before {
@@ -1161,7 +364,7 @@ g:hover > .star-hover {
 .post-body code[data-theme] span {
   color: var(--shiki-light);
 }
-[data-theme="midnight"] .post-body code[data-theme] span {
+[data-theme="dark"] .post-body code[data-theme] span {
   color: var(--shiki-dark);
 }
 /* Tables */
@@ -1208,4 +411,9 @@ g:hover > .star-hover {
   .post-body pre [data-line] {
     padding: 0 1rem;
   }
+}
+
+.post-body td,
+.post-body th {
+  overflow-wrap: break-word;
 }

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cacheLife } from "next/cache";
 import { formatDate, getAllPosts, getPost, getPostSlugs } from "@/lib/blog";
 import { site } from "@/content";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { PostCard } from "@/components/post-card";
+import { PostGrid } from "@/components/post-grid";
+import { PostPlate } from "@/components/post-plate";
 import { ReadingProgress } from "@/components/reading-progress";
 
 export function generateStaticParams() {
@@ -63,64 +63,34 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   return (
     <>
       <ReadingProgress targetId="post-body" />
-      <SiteHeader active="Blog" />
+      <SiteHeader active="Writing" />
       <main id="main" className="flex-1">
-        <article>
-          {/* ---------- Post header ---------- */}
-          <header className="relative overflow-hidden">
-            <div className="grid-bg grid-fade absolute inset-0" aria-hidden="true" />
-            <div className="relative mx-auto max-w-4xl px-5 pb-10 pt-12 sm:px-8 sm:pt-16">
-              <Link href="/blog" className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.06em] text-muted transition-colors hover:text-fg">
-                <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M19 12H5M11 18l-6-6 6-6" />
-                </svg>
-                All posts
-              </Link>
-              <ul className="mt-8 flex flex-wrap gap-1.5" aria-label="Tags">
-                {post.tags.map((t) => (
-                  <li key={t} className="chip bg-surface">{t}</li>
-                ))}
-              </ul>
-              <h1 className="mt-5 text-[2.1rem] font-semibold leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-[3.4rem]">{post.title}</h1>
-              <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">{post.excerpt}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line pt-6">
-                <span className="flex items-center gap-2.5">
-                  <span className="grid size-9 place-items-center rounded-full bg-accent font-mono text-sm font-semibold text-accent-ink" aria-hidden="true">
-                    {post.author.charAt(0)}
-                  </span>
-                  <span className="leading-tight">
-                    <span className="block text-sm font-semibold">{post.author}</span>
-                    <span className="block text-xs text-muted">{site.role} @ {site.company}</span>
-                  </span>
-                </span>
-                <span className="hidden h-8 w-px bg-line sm:block" aria-hidden="true" />
-                <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.06em] text-muted">
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  <span className="text-line-strong" aria-hidden="true">·</span>
-                  <span>{post.readingTime} read</span>
-                </p>
-              </div>
-            </div>
-            <div className="relative mx-auto max-w-5xl px-5 sm:px-8">
-              <div className="card relative aspect-[16/9] overflow-hidden !rounded-2xl">
-                <Image src={post.cover} alt={post.coverAlt} fill priority sizes="(min-width: 1024px) 960px, 100vw" className="object-cover" />
-              </div>
-            </div>
+        <article className="wrap pt-[clamp(32px,5vw,64px)]">
+          <header>
+            <h1 className="title-xl max-w-[17em] text-[clamp(2.125rem,4.4vw,3.375rem)]">{post.title}</h1>
+            <p className="mt-6 max-w-[38em] text-[clamp(1.125rem,1.6vw,1.25rem)]">{post.excerpt}</p>
+            <p className="mb-10 mt-6 text-[0.9375rem] text-muted">
+              By {post.author}, <time dateTime={post.date}>{formatDate(post.date)}</time>
+              {post.readingTime && `, ${post.readingTime} read`}
+            </p>
+            <PostPlate post={post} wide />
           </header>
 
-          {/* ---------- Body + table of contents ---------- */}
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_240px]">
-            <div id="post-body" className="post-body mx-auto w-full min-w-0 max-w-[720px]" dangerouslySetInnerHTML={{ __html: post.html }} />
+          <div className="grid gap-16 py-[clamp(48px,6vw,80px)] lg:grid-cols-[minmax(0,1fr)_260px]">
+            <div className="min-w-0 max-w-[720px]">
+              <div id="post-body" className="post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+              {post.tags.length > 0 && <p className="mt-12 border-t border-line pt-6 text-[0.9375rem] text-muted">Topics: {post.tags.join(", ")}</p>}
+            </div>
             {post.toc.length > 0 && (
               <aside className="hidden lg:block">
-                <nav aria-label="On this page" className="sticky top-8">
-                  <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">On this page</p>
-                  <ol className="mt-4 space-y-2 border-l border-line text-sm">
+                <nav aria-label="On this page" className="sticky top-8 max-h-[calc(100dvh-8rem)] overflow-y-auto text-[0.9375rem]">
+                  <p className="font-semibold text-fg">On this page</p>
+                  <ol className="mt-3">
                     {post.toc
                       .filter((t) => t.depth === 2)
                       .map((t) => (
                         <li key={t.id}>
-                          <a href={`#${t.id}`} className="-ml-px block border-l border-transparent pl-4 leading-snug text-muted transition-colors hover:border-accent hover:text-fg">
+                          <a href={`#${t.id}`} className="block py-1.5 leading-snug text-muted transition-colors hover:text-fg">
                             {t.text}
                           </a>
                         </li>
@@ -133,19 +103,13 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         </article>
 
         {others.length > 0 && (
-          <section className="border-t border-line bg-bg-alt">
-            <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-              <div className="flex items-end justify-between gap-4">
-                <h2 className="text-3xl font-semibold tracking-[-0.03em]">Keep reading</h2>
-                <Link href="/blog" className="text-sm font-medium text-muted underline decoration-line-strong underline-offset-4 hover:text-fg">All posts</Link>
+          <section className="section bg-bg-alt">
+            <div className="wrap">
+              <div className="mb-10 flex flex-wrap items-baseline justify-between gap-4">
+                <h2 className="title-lg">Keep reading</h2>
+                <Link href="/blog" className="link py-2">All posts</Link>
               </div>
-              <ul className="mt-8 grid gap-5 sm:grid-cols-2">
-                {others.map((p) => (
-                  <li key={p.slug} className="flex">
-                    <PostCard post={p} />
-                  </li>
-                ))}
-              </ul>
+              <PostGrid posts={others} even />
             </div>
           </section>
         )}

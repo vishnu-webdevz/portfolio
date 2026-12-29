@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-unused-expressions -- plain script shared by the pages in this folder */
+/* eslint-disable @typescript-eslint/no-unused-vars -- plain script shared by the pages in this folder */
 // Drawings share one grid (400 x 250) and take their colours from the page's tokens.
 const R = (x, y, w, h, c, r = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${c}"/>`;
 const sheet = (x, y, w, h) => R(x, y, w, h, 'a', 8);

@@ -10,12 +10,10 @@ export const site = {
   seoDescription:
     "Vishnu Vardhan is a senior web developer at SaaS Labs in Bengaluru, building fast websites with Next.js, headless CMS and WordPress, and AI-assisted development with Claude and Cursor.",
   url: "https://vishnuvardhan.net",
-  tagline: ["Senior SDE · Web", "UI Builder", "Problem Solver"],
   role: "Senior SDE – Web",
   company: "SaaS Labs",
   location: "Bengaluru",
-  subline: "Fast, clean websites — built with care.",
-  // What bursts out of the planet in the hero (the skills list lives in Toolbox).
+  // Used by the chat assistant.
   strengths: ["Pixel-perfect UI", "Accessible by default", "AI-accelerated", "Easy-to-edit CMS", "Reusable sections"],
   intro:
     "Senior web developer in Bengaluru with 7+ years of building for the web — from WordPress sites to Next.js products on a headless CMS. I turn rough ideas into fast, accessible websites people enjoy using, and I use AI tools like Claude and Cursor to ship them faster.",
@@ -25,6 +23,18 @@ export const site = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/vishnu-vardhan-5322b91a5/" },
     { label: "GitHub", href: "https://github.com/vishnu-webdevz" },
   ],
+};
+
+// Headings and intros on the home page.
+export const home = {
+  headline: "I build fast, accessible websites that teams can edit themselves",
+  lead: "Senior web developer at SaaS Labs in Bengaluru, with seven years across WordPress, headless CMS and Next.js.",
+  builderCaption: "Pages assembled from a library of reusable sections. Turn a few on and off.",
+  experience: "From building WordPress themes to owning larger parts of the web stack at SaaS Labs, with two promotions there.",
+  ai: "It speeds up the repetitive parts of a build. I still sweat the small stuff: spacing, load time and keyboard navigation.",
+  writing: "Practical notes on headless WordPress, Next.js and building faster with AI.",
+  contact: "Have a project, a role or a question?",
+  reply: "I usually reply within a couple of days.",
 };
 
 // From LinkedIn (partial): add the rest from "Show all skills".
@@ -51,18 +61,20 @@ export type Job = {
   company: string;
   location?: string;
   summary: string;
+  short: string;
   highlights?: string[];
 };
 
-// Fill from LinkedIn (newest last, so the flight goes forward in time).
-// The Journey section stays hidden while this is empty.
+// Newest last; the home page and the résumé reverse it.
+// `short` is the one-line version on the home page.
 export const experience: Job[] = [
   {
     period: "Sep 2019 — Apr 2021",
     role: "Frontend Web Developer",
     company: "iOSYS Software",
     location: "Bengaluru · On-site",
-    summary: "Where the mission launched: building responsive front-end interfaces with HTML, CSS, JavaScript and Bootstrap, plus WordPress and HubSpot pages.",
+    summary: "Building responsive front-end interfaces with HTML, CSS, JavaScript and Bootstrap, plus WordPress and HubSpot pages.",
+    short: "Responsive front-end interfaces with HTML, CSS, JavaScript and Bootstrap, plus WordPress and HubSpot pages.",
     highlights: ["HTML5", "CSS3", "WordPress", "HubSpot", "JavaScript", "jQuery", "Bootstrap 3 & 4"],
   },
   {
@@ -71,6 +83,7 @@ export const experience: Job[] = [
     company: "Uplers",
     location: "Bengaluru · Remote",
     summary: "Full-stack WordPress developer: turned PSD designs into responsive, pixel-accurate WordPress themes and websites.",
+    short: "Turned PSD designs into responsive, pixel-accurate WordPress themes and websites.",
     highlights: ["PSD to WordPress", "HTML5"],
   },
   {
@@ -79,6 +92,7 @@ export const experience: Job[] = [
     company: "SaaS Labs",
     location: "Bengaluru · Hybrid",
     summary: "Joined the SaaS Labs web team as an SDE-1, building and maintaining company websites with WordPress, PHP and JavaScript.",
+    short: "Joined the web team, building and maintaining the company websites with WordPress, PHP and JavaScript.",
     highlights: ["HTML5", "CSS3", "WordPress", "PHP", "JavaScript", "jQuery"],
   },
   {
@@ -87,6 +101,7 @@ export const experience: Job[] = [
     company: "SaaS Labs",
     location: "Bengaluru · Hybrid",
     summary: "Promoted to SDE-2: took ownership of larger parts of the web stack and moved page building to Tailwind CSS.",
+    short: "Took ownership of larger parts of the web stack and moved page building to Tailwind CSS.",
     highlights: ["HTML5", "Tailwind CSS"],
   },
   {
@@ -96,6 +111,7 @@ export const experience: Job[] = [
     location: "Bengaluru · Hybrid",
     summary:
       "Building the web with Next.js — and building it faster: AI-assisted development with Claude and Cursor, automated workflows, and a library of reusable templates and sections that turns new pages around quickly.",
+    short: "Building with Next.js, AI-assisted development, and a library of reusable templates and sections.",
     highlights: ["Next.js", "Tailwind CSS", "Claude", "Cursor", "Automation", "Reusable templates"],
   },
 ];
@@ -103,7 +119,7 @@ export const experience: Job[] = [
 export const about = {
   paragraphs: [
     "I started building websites because I wanted to see an idea on screen the same day I had it. That's still my favourite part: turning a rough plan into something people can click on.",
-    "These days I work mostly with Next.js and Tailwind, and I sweat the small stuff — spacing, load time, keyboard navigation — as much as the features.",
+    "These days I work mostly with Next.js and Tailwind, and I sweat the small stuff, like spacing, load time and keyboard navigation, as much as the features.",
   ],
-  outside: ["Following tech & web news", "Badminton, swimming, trekking"],
+  outside: "Away from the desk I follow tech news, play badminton, swim and trek.",
 };

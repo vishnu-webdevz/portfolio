@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Instrument_Sans } from "next/font/google";
 import { site } from "@/content";
-import { THEMES } from "@/components/themes";
 import { ChatWidget } from "@/components/chat-widget";
 import "./globals.css";
 
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -39,17 +38,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060a1c",
+  themeColor: "#ffffff",
 };
 
 // Apply the saved theme before first paint so there is no flash.
-const themeScript = `try{var t=localStorage.getItem("theme");if(${JSON.stringify(
-  THEMES.map((t) => t.id),
-)}.indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}`;
+// ("midnight" is the name the dark theme had before the redesign.)
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="midnight")document.documentElement.dataset.theme="dark"}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="gold" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} h-full`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${instrument.variable} ${geistMono.variable} h-full`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
